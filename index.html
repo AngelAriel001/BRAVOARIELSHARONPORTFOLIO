@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style></head><body>
+<title>Bravo Sharon Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: one hero, a proof strip, a project picker, then one case study at a time. Each case is a row of 13 dots (the signal line) that settle from scattered to straight. The reader steps through one part per screen. */
+:root {
+  --bg: #F6EEE2;
+  --fg: #101115;
+  --muted: #5B5448;
+  --line: #D8CDBB;
+  --card: #FBF6EC;
+  --soft: #EFE3D0;
+  --accent: #A8501F;
+  --signal: #F7A826;
+  --data: #2A5BC4;
+  --display: "Bitter", Georgia, "Times New Roman", serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101115; --fg: #F6EEE2; --muted: #B5AC9C; --line: #2B2D34; --card: #16181D; --soft: #1D2027; --accent: #F7A826; --signal: #F7A826; --data: #6094FF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101115; --fg: #F6EEE2; --muted: #B5AC9C; --line: #2B2D34; --card: #16181D; --soft: #1D2027; --accent: #F7A826; --signal: #F7A826; --data: #6094FF;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55;
+  padding-block: 18px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 920px; margin-inline: auto; min-width: 0; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.2; text-wrap: balance; margin: 0; }
+p { margin: 0 0 12px; max-width: 62ch; }
+button { font: inherit; color: inherit; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+.bar nav { display: flex; gap: 18px; }
+.bar a { color: var(--muted); text-decoration: none; }
+.bar a:hover { color: var(--accent); }
+
+.hero { padding-block: 40px 8px; }
+.hero h1 { font-size: clamp(2.5rem, 9vw, 4.2rem); letter-spacing: -0.015em; }
+.role { margin: 10px 0 16px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.8rem; color: var(--muted); }
+.lede { font-size: clamp(1.1rem, 2.6vw, 1.3rem); max-width: 50ch; margin-bottom: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 0.8rem; border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; color: var(--muted); }
+.signal { display: block; width: 100%; max-width: 640px; height: 30px; margin: 26px 0 0; }
+.signal line { stroke: var(--line); stroke-width: 2; }
+.signal circle { fill: var(--muted); }
+.signal circle.end { fill: var(--signal); }
+
+.proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 28px; }
+.stat { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px; cursor: pointer; min-width: 0; }
+.stat:hover { border-color: var(--signal); }
+.stat b { display: block; font-family: var(--display); font-size: 1.9rem; line-height: 1.1; color: var(--accent); }
+.stat span { display: block; margin-top: 5px; font-size: 0.84rem; line-height: 1.35; color: var(--muted); }
+.tap { font-size: 0.8rem; color: var(--muted); margin: 10px 0 0; }
+
+section { margin-top: 56px; }
+h2 { font-size: 1.6rem; margin-bottom: 6px; }
+.intro { color: var(--muted); margin-bottom: 18px; }
+
+.cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 640px) { .cases { grid-template-columns: repeat(2, 1fr); } }
+.case-btn { text-align: left; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 12px; cursor: pointer; min-width: 0; }
+.case-btn:hover { border-color: var(--muted); }
+.case-btn small { display: block; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.case-btn strong { display: block; font-family: var(--display); font-size: 1rem; line-height: 1.25; margin: 4px 0; }
+.case-btn em { font-style: normal; font-size: 0.82rem; color: var(--accent); }
+.case-btn[aria-pressed="true"] { border-color: var(--signal); box-shadow: 0 0 0 1px var(--signal); background: var(--card); }
+
+.stage { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+.ctitle { font-size: clamp(1.4rem, 4vw, 1.9rem); }
+.quick { margin: 10px 0 18px; font-size: 1.05rem; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.mode { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+.mode button { border: 0; background: transparent; border-radius: 999px; padding: 5px 13px; font-size: 0.85rem; font-weight: 500; cursor: pointer; color: var(--muted); }
+.mode button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.hint { font-size: 0.82rem; color: var(--muted); }
+
+.groups { display: grid; grid-template-columns: 3fr 3fr 3fr 4fr; margin-top: 22px; font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.groups span { border-left: 1px solid var(--line); padding-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.dots { position: relative; display: grid; grid-template-columns: repeat(13, 1fr); height: 52px; align-items: center; }
+.dots::before { content: ""; position: absolute; left: 3.8%; right: 3.8%; top: 50%; height: 2px; background: var(--line); }
+.dot { position: relative; height: 52px; background: none; border: 0; padding: 0; cursor: pointer; }
+.dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--fg); transform: translateY(var(--y, 0)); transition: background .2s, width .2s, height .2s, margin .2s; }
+.dot::after { content: attr(data-n); position: absolute; left: 0; right: 0; top: calc(50% + 14px); text-align: center; font-size: 0.62rem; color: var(--muted); }
+.dot.off::before { background: var(--line); }
+.dot.cur::before { background: var(--signal); width: 22px; height: 22px; margin: -11px 0 0 -11px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 30%, transparent); }
+.dot.cur::after { color: var(--fg); font-weight: 700; }
+
+.panel { margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 22px clamp(16px, 4vw, 30px) 20px; min-width: 0; animation: rise .25s ease-out; }
+@keyframes rise { from { transform: translateY(6px); } to { transform: none; } }
+.pk { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.panel h4 { font-size: 1.45rem; margin: 4px 0 2px; }
+.pp { color: var(--muted); margin: 0 0 18px; }
+.pn { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.btn { font-size: 0.9rem; font-weight: 500; border: 1px solid var(--line); background: transparent; padding: 9px 14px; border-radius: 8px; cursor: pointer; }
+.btn:hover:not([disabled]) { border-color: var(--muted); }
+.btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.btn[disabled] { opacity: 0.35; cursor: default; }
+
+.lead { font-size: 1.08rem; }
+.notice { font-size: 0.88rem; color: var(--muted); border: 1px dashed var(--muted); border-radius: 6px; padding: 8px 12px; max-width: 62ch; }
+.glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 16px 0 12px; }
+.glance dt, .tk dt { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.glance dd, .tk dd { margin: 2px 0 0; }
+.glance div { min-width: 0; }
+
+.ticket { margin: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); max-width: 640px; }
+.ticket div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 11px 16px; }
+.ticket div + div { border-top: 1px dashed var(--line); }
+.ticket dt { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.ticket dd { margin: 0; }
+@media (max-width: 480px) { .ticket div { grid-template-columns: 1fr; gap: 2px; } }
+
+.tl { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.tl li { position: relative; padding: 24px 8px 0 0; font-size: 0.84rem; line-height: 1.3; min-width: 0; }
+.tl li::before { content: ""; position: absolute; left: 0; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--fg); z-index: 1; }
+.tl li::after { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 2px; background: var(--line); }
+.tl li:last-child::after { display: none; }
+.tl li:last-child::before { background: var(--signal); width: 16px; height: 16px; top: 2px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 30%, transparent); }
+@media (max-width: 640px) {
+  .tl { grid-auto-flow: row; gap: 0; }
+  .tl li { padding: 0 0 14px 28px; font-size: 0.92rem; }
+  .tl li::before { top: 4px; }
+  .tl li::after { left: 5px; right: auto; top: 18px; bottom: -4px; width: 2px; height: auto; }
+  .tl li:last-child::before { top: 2px; left: -2px; }
+}
+
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (max-width: 560px) { .tiles { grid-template-columns: 1fr; } }
+.tile { border: 1px solid var(--line); border-radius: 8px; padding: 13px 14px; background: var(--bg); min-width: 0; }
+.tile h5 { margin: 0 0 4px; font-family: var(--display); font-size: 1rem; line-height: 1.25; }
+.tile p { margin: 0; font-size: 0.93rem; color: var(--muted); }
+
+.big { font-family: var(--display); font-size: clamp(1.25rem, 3.6vw, 1.7rem); line-height: 1.4; max-width: 36ch; margin: 6px 0; }
+mark { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--signal) 55%, transparent) 62%); color: inherit; font-style: normal; }
+
+.goals { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 10px; }
+.goals li { position: relative; padding-left: 28px; font-size: 1.05rem; }
+.goals li::before { content: ""; position: absolute; left: 4px; top: 0.5em; width: 10px; height: 10px; border-radius: 50%; background: var(--signal); }
+.decision { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); color: var(--muted); }
+
+.rt { display: grid; gap: 12px; }
+.rt-head, .rt-row { display: grid; grid-template-columns: 1fr 1.5fr 1.2fr; gap: 14px; }
+.rt-head { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 0 14px; }
+.rt-row { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--bg); }
+.rt-row > * { min-width: 0; font-size: 0.93rem; }
+.rt-row b { font-family: var(--display); font-size: 1rem; }
+.rt-row .no { color: var(--muted); border-left: 2px dashed var(--line); padding-left: 12px; }
+@media (max-width: 640px) {
+  .rt-head { display: none; }
+  .rt-row { grid-template-columns: 1fr; gap: 6px; }
+  .rt-row .yes::before, .rt-row .no::before { display: block; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .rt-row .yes::before { content: "What it told me"; }
+  .rt-row .no::before { content: "What it could not tell me"; }
+  .rt-row .no { border-left: 0; padding-left: 0; }
+}
+
+.flow { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 6px; counter-reset: s; }
+.flow li { counter-increment: s; display: flex; align-items: center; gap: 6px; }
+.flow li span { border: 1px solid var(--line); border-radius: 8px; padding: 7px 11px; font-size: 0.9rem; background: var(--bg); }
+.flow li span::before { content: counter(s); display: inline-block; min-width: 1.3em; margin-right: 6px; font-weight: 700; color: var(--accent); }
+.flow li:not(:last-child)::after { content: "\2192"; color: var(--muted); }
+.stamp { display: inline-block; font-size: 0.85rem; color: var(--muted); border-bottom: 2px solid var(--signal); padding-bottom: 1px; }
+
+.checks { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 16px; }
+.checks li { position: relative; padding-left: 26px; }
+.checks li::before { content: ""; position: absolute; left: 3px; top: 0.35em; width: 6px; height: 11px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+.stories { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.story { border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: var(--bg); min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.story h5 { margin: 0; font-family: var(--display); font-size: 1rem; }
+.story dl { margin: 0; display: grid; gap: 7px; font-size: 0.93rem; }
+.story dt { font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.story dd { margin: 0; }
+.story .tag { margin-top: auto; font-size: 0.78rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+
+.finds { display: grid; gap: 14px; }
+.find { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: var(--bg); min-width: 0; }
+.find h5 { margin: 0 0 4px; font-family: var(--display); font-size: 1.05rem; line-height: 1.3; display: flex; gap: 10px; align-items: baseline; }
+.find h5::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--signal); transform: translateY(1px); }
+.find p { margin: 0 0 8px; font-size: 0.95rem; }
+.pips { display: flex; align-items: center; gap: 5px; margin: 4px 0 10px; font-size: 0.8rem; color: var(--muted); }
+.pips i { width: 14px; height: 14px; border-radius: 50%; background: var(--line); display: inline-block; }
+.pips i.on { background: var(--signal); }
+.pips span { margin-left: 6px; }
+blockquote { margin: 8px 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--data); font-family: var(--display); font-style: italic; font-size: 1.02rem; max-width: 56ch; }
+blockquote cite { display: block; margin-top: 2px; font-family: var(--body); font-style: normal; font-size: 0.82rem; color: var(--muted); }
+.so { font-size: 0.93rem; }
+.so b { color: var(--accent); }
+.limit { margin-top: 14px; border: 1px dashed var(--muted); border-radius: 8px; padding: 12px 16px; }
+.limit h5 { margin: 0 0 4px; font-family: var(--display); font-size: 1rem; }
+.limit p { margin: 0; font-size: 0.93rem; color: var(--muted); }
+details.evid { margin-top: 14px; font-size: 0.9rem; color: var(--muted); }
+details.evid summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+details.evid p { margin: 8px 0 0; }
+
+.ba { display: grid; gap: 12px; }
+.ba-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; }
+.ba-box { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--bg); min-width: 0; font-size: 0.95rem; }
+.ba-box small { display: block; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.ba-box.after { border-color: var(--signal); }
+.ba-mid { display: flex; align-items: center; }
+.pill { font-size: 0.74rem; font-weight: 700; background: var(--soft); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+@media (max-width: 640px) { .ba-row { grid-template-columns: 1fr; } .ba-mid { justify-content: flex-start; } }
+
+.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.num b { display: block; font-family: var(--display); font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.05; color: var(--accent); }
+.num span { font-size: 0.85rem; color: var(--muted); display: block; margin-top: 4px; }
+.next { margin-top: 14px; padding: 12px 16px; background: var(--soft); border-radius: 8px; font-size: 0.95rem; }
+.next b { display: block; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+
+.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; margin-top: 14px; }
+.how svg { width: 34px; height: 34px; stroke: var(--accent); stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.how h3 { font-size: 1.05rem; margin: 8px 0 4px; }
+.how p { font-size: 0.93rem; color: var(--muted); margin: 0; }
+
+.skills { display: grid; gap: 0; margin-top: 14px; border-top: 1px solid var(--line); }
+.skill { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 8px 16px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.skill > span { font-weight: 500; }
+.links { display: flex; flex-wrap: wrap; gap: 6px; }
+.link { font-size: 0.82rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; padding: 4px 11px; cursor: pointer; }
+.link:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 560px) { .skill { grid-template-columns: 1fr; } }
+
+.email { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 10px; }
+.email code { font-family: var(--body); font-weight: 500; font-size: 1.15rem; user-select: all; overflow-wrap: anywhere; }
+button.copy { font-size: 0.9rem; font-weight: 500; cursor: pointer; background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; }
+button.copy:hover { border-color: var(--accent); }
+.status { font-size: 0.85rem; color: var(--muted); min-height: 1.2em; }
+
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; }
+.btn-lg { display: inline-block; font-size: 1rem; font-weight: 700; padding: 11px 20px; border-radius: 8px; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); cursor: pointer; text-decoration: none; }
+.btn-lg:hover { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+.btn-lg.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn-lg.ghost:hover { border-color: var(--fg); background: transparent; color: var(--fg); }
+.bar .talk { color: var(--bg); background: var(--fg); border-radius: 999px; padding: 3px 13px; font-weight: 700; border: 0; cursor: pointer; font-size: 0.9rem; }
+.bar .talk:hover { background: var(--accent); color: var(--bg); }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tab { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 7px 15px; font-size: 0.92rem; font-weight: 500; cursor: pointer; color: var(--muted); }
+.tab:hover { border-color: var(--muted); color: var(--fg); }
+.tab[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.fitcard { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 24px clamp(16px, 4vw, 30px); display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px 36px; min-width: 0; animation: rise .25s ease-out; }
+@media (max-width: 720px) { .fitcard { grid-template-columns: 1fr; } }
+.fitcard > div { min-width: 0; }
+.fk { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 8px; }
+.fitq { font-family: var(--display); font-style: italic; font-size: clamp(1.3rem, 3.8vw, 1.75rem); line-height: 1.35; margin: 0 0 14px; max-width: 24ch; }
+.fitq::before { content: ""; display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--signal); margin-bottom: 12px; }
+.fit-honest { margin-top: 4px; border: 1px dashed var(--muted); border-radius: 8px; padding: 10px 14px; font-size: 0.9rem; color: var(--muted); max-width: 52ch; }
+.fit-honest b { color: var(--fg); }
+.fitcard .checks { grid-template-columns: 1fr; }
+.fit-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+dialog#consult { border: 1px solid var(--line); border-radius: 12px; padding: 0; background: var(--bg); color: var(--fg); width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; }
+dialog#consult::backdrop { background: rgba(16, 17, 21, 0.55); }
+#cform { padding: 22px clamp(16px, 4vw, 28px) 22px; display: grid; gap: 14px; }
+#cform h2 { font-size: 1.5rem; margin: 0; }
+#cform .sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.cx { position: absolute; top: 10px; right: 12px; background: transparent; border: 0; font-size: 1.5rem; line-height: 1; cursor: pointer; color: var(--muted); padding: 4px 8px; }
+#cform fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+#cform legend, #cform label.l { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin-bottom: 6px; padding: 0; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts label { position: relative; }
+.opts input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.opts span { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 0.9rem; cursor: pointer; }
+.opts input:checked + span { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.opts input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+#cform input[type=text], #cform input[type=email], #cform select, #cform textarea { width: 100%; font: inherit; font-size: 0.98rem; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; }
+#cform textarea { min-height: 110px; resize: vertical; }
+#cform input:focus-visible, #cform select:focus-visible, #cform textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 520px) { .two { grid-template-columns: 1fr; } }
+.two > div { min-width: 0; }
+.cacts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.cnote { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.cstatus { font-size: 0.88rem; color: var(--muted); min-height: 1.2em; margin: 0; }
+.err { color: var(--accent); }
+footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
+@media (prefers-reduced-motion: reduce) { .panel { animation: none; } .dot::before { transition: none; } }
+</style>
+
+<div class="wrap">
+  <div class="bar">
+    <span>Bravo Ariel Sharon</span>
+    <nav aria-label="Page sections"><a href="#fit">For you</a><a href="#work">Work</a><a href="#how">How I work</a><button type="button" class="talk" data-talk="">Talk to me</button></nav>
+  </div>
+
+  <header class="hero">
+    <h1>Bravo Ariel Sharon</h1>
+    <div class="role">Mixed-methods UX researcher</div>
+    <p class="lede">I find out what people do and why, then write it up so the team that has to build the thing can act on it.</p>
+    <div class="cta"><button type="button" class="btn-lg" data-talk="">Talk to me</button><a class="btn-lg ghost" data-book href="https://calendly.com/bravoarielsharon/15minuteswithbravo" target="_blank" rel="noopener">Book a call</a><a class="btn-lg ghost" href="#fit">Find your stage</a><a class="btn-lg ghost" href="#work">See the work</a></div>
+    <div class="chips">
+      <span class="chip">Full-time at early and growth-stage startups</span>
+      <span class="chip">Freelance and consulting, any sector</span>
+      <span class="chip">Research assistant roles in human factors</span>
+      <span class="chip">Port Harcourt, Nigeria. Remote.</span>
+    </div>
+    <svg class="signal" viewBox="0 0 640 30" role="img" aria-label="Scattered dots settling into a straight line that ends in an amber dot">
+      <line x1="10" y1="15" x2="630" y2="15"/>
+      <circle cx="12" cy="6" r="4"/><circle cx="52" cy="23" r="4"/><circle cx="96" cy="9" r="4"/><circle cx="142" cy="21" r="4"/><circle cx="192" cy="11" r="4"/><circle cx="246" cy="19" r="4"/><circle cx="304" cy="13" r="4"/><circle cx="368" cy="17" r="4"/><circle cx="440" cy="14" r="4"/><circle cx="520" cy="15" r="4"/><circle class="end" cx="620" cy="15" r="7"/>
+    </svg>
+
+    <div class="proof" id="proof"></div>
+    <p class="tap">Tap a number to see where it comes from.</p>
+  </header>
+
+  <section id="fit" aria-labelledby="fit-h">
+    <h2 id="fit-h">Which of these sounds like your week?</h2>
+    <p class="intro">Pick the stage you are at. I will show the question I would start with, how I would go about it, and which project to read first.</p>
+    <div class="tabs" id="fit-tabs" role="group" aria-label="Company stage"></div>
+    <div class="fitcard" id="fit-card" aria-live="polite"></div>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <h2 id="work-h">Selected work</h2>
+    <p class="intro">Six projects. Pick one, then take the 2-minute path or open all 13 parts.</p>
+    <div class="cases" id="cases"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <h2 id="how-h">How I work</h2>
+    <div class="how">
+      <div>
+        <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 31V18M17 18L7 6M17 18L27 6"/></svg>
+        <h3>Start with the decision</h3>
+        <p>Before I plan, I ask what the team will do differently on Monday depending on what I find.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="13" cy="17" r="9"/><circle cx="21" cy="17" r="9"/></svg>
+        <h3>Pick the method for the question</h3>
+        <p>Reviews give scale, interviews give reasons, surveys give numbers. Each one costs something, so I say what.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="3.5"/><circle cx="17" cy="17" r="11"/></svg>
+        <h3>Say how sure I am</h3>
+        <p>If twelve people finished the test, I write twelve. Lost data and unknowns go next to the findings.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="6" width="24" height="17" rx="2"/><path d="M12 29h10M17 23v6M11 15l4 4 8-8"/></svg>
+        <h3>AI widens, evidence decides</h3>
+        <p>I use AI to brainstorm options, then check each one against what people actually said.</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top:44px">What teams ask for, and where to see it</h2>
+    <p class="intro">Tap a link to jump to that part of the project.</p>
+    <div class="skills" id="skills"></div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Get in touch</h2>
+    <p>If you are deciding something and you are not sure what your users would say, I would like to hear about it. I am open to full-time roles, contract research in any sector and research assistant roles in human factors.</p>
+    <div class="email">
+      <code id="addr">bravoarielsharon@gmail.com</code>
+      <button class="copy" id="copy" type="button">Copy address</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+    <div class="cta" style="margin-top:18px"><a class="btn-lg" data-book href="https://calendly.com/bravoarielsharon/15minuteswithbravo" target="_blank" rel="noopener">Book a call</a> <button type="button" class="btn-lg ghost" data-talk="">Send a message</button></div>
+    <p class="cnote">Not sure what you need? That is the right time to talk. I work from Nigeria (WAT, UTC+1) and I am used to remote and asynchronous work across time zones. Everything starts by email or message, no phone call needed.</p>
+    <p style="margin-top:14px"><a href="https://www.linkedin.com/in/ariel-sharon-bravo" target="_blank" rel="noopener">LinkedIn: ariel-sharon-bravo</a></p>
+  </section>
+
+  <footer>Bravo Ariel Sharon. Port Harcourt, Nigeria.</footer>
+  <noscript><p>The case studies need JavaScript to open. Email me and I will send a PDF.</p></noscript>
+</div>
+
+
+<dialog id="consult" aria-labelledby="consult-h">
+  <form id="cform" novalidate>
+    <button type="button" class="cx" id="cclose" aria-label="Close">&times;</button>
+    <h2 id="consult-h">Let us talk</h2>
+    <p class="sub">Hiring, or just stuck on a question? Tell me a little. I will reply by email, and I will say plainly whether research is the right tool.</p>
+    <fieldset>
+      <legend>What brings you here?</legend>
+      <div class="opts" id="c-intent">
+        <label><input type="radio" name="intent" value="hire"><span>I am hiring</span></label>
+        <label><input type="radio" name="intent" value="project"><span>A project or a question</span></label>
+        <label><input type="radio" name="intent" value="unsure"><span>Not sure what I need</span></label>
+        <label><input type="radio" name="intent" value="hfe"><span>Human factors research</span></label>
+      </div>
+    </fieldset>
+    <div class="two">
+      <div><label class="l" for="c-name">Your name</label><input type="text" id="c-name" autocomplete="name"></div>
+      <div><label class="l" for="c-stage">Where is the team?</label>
+        <select id="c-stage"><option value="">Choose one</option><option>Pre-seed or seed</option><option>Series A</option><option>Series B</option><option>Series C or later</option><option>Hardware or physical product</option><option>Not a company yet, or something else</option></select></div>
+    </div>
+    <div class="two">
+      <div><label class="l" for="c-email">Your email, so I can reply</label><input type="email" id="c-email" autocomplete="email"></div>
+      <div><label class="l" for="c-tz">Your time zone</label><select id="c-tz"></select></div>
+    </div>
+    <div><label class="l" for="c-msg">What is going on? A few lines is plenty.</label>
+      <textarea id="c-msg" placeholder="Example: Sign-ups are fine, but most people drop off in the first week. We have not spoken to users in months and we are not sure what to ask first."></textarea></div>
+    <div class="cacts">
+      <button type="button" class="btn-lg" id="c-mail">Open in my email app</button>
+      <button type="button" class="btn-lg ghost" id="c-gmail">Open in Gmail</button>
+      <button type="button" class="btn-lg ghost" id="c-copy">Copy the message</button>
+    </div>
+    <p class="cstatus" id="c-status" role="status"></p>
+    <div id="c-done" style="display:none">
+      <h2>Message sent</h2>
+      <p class="sub" id="c-done-text"></p>
+      <div id="c-cal" style="display:none;min-width:320px;height:650px;margin-top:14px"></div>
+      <div class="cta" style="margin-top:14px"><a class="btn-lg ghost" id="c-book" target="_blank" rel="noopener" style="display:none">Open the booking page in a new tab</a><button type="button" class="btn-lg ghost" id="c-done-close">Close</button></div>
+    </div>
+    <p class="cnote">Nothing is sent from this page. Each button prepares the message so you can read it and press send yourself. Prefer LinkedIn? <a href="https://www.linkedin.com/in/ariel-sharon-bravo" target="_blank" rel="noopener">Message me there.</a></p>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  var PARTS = [
+    ['Overview', 'What this was'],
+    ['Brief', 'What I was asked to do'],
+    ['Timeline', 'How it unfolded'],
+    ['Challenges', 'What made it hard'],
+    ['Problem', 'What nobody knew yet'],
+    ['Objective', 'What the work had to settle'],
+    ['Research', 'How I looked, and what each method could not see'],
+    ['Analysis', 'How raw notes became answers'],
+    ['Report', 'What I handed over'],
+    ['User story', 'Who this is for, in their terms'],
+    ['Findings', 'What the evidence said'],
+    ['Before findings', 'What we believed first'],
+    ['Impact', 'What changed, and where it stops']
+  ];
+  var GROUPS = ['Context', 'Frame', 'Work', 'Result'];
+  var PATH = [1, 5, 7, 11, 13];
+  var YS = [-9, 6, -7, 8, -5, 6, -4, 3, -2, 2, 0, 0, 0];
+
+  var CASES = [
+    {
+      id: '2k-hustle', tab: '2K Hustle', grp: 'Marketplace idea', fig: 'About 2,500 reviews, 15 interviews',
+      title: '2K Hustle: testing a marketplace idea before anyone builds it',
+      quick: 'A founder wanted a marketplace for the skilled people that freelancing platforms overlook. I read about 2,500 app reviews, interviewed 15 people, ran two surveys, and handed him audiences, personas, a journey map and user flows to build from.',
+      facts: { role: 'Researcher, end to end', when: 'Concluded January 2026', who: 'One founder, who is also my mentor', methods: ['Review analysis', 'Screening survey', 'Interviews', 'Follow-up survey', 'Personas', 'Journey map', 'Task analysis', 'User flows'], tools: 'Outscraper, spreadsheets, Google Docs, FigJam' },
+      parts: [
+        { t: 'o', text: 'A marketplace idea that connects skilled people with the people who need them: plumbers, panel beaters, mechanics, designers, virtual assistants. The founder had the concept. He did not yet have proof that both sides wanted it.' },
+        { t: 'brief', rows: [['Ask', 'Test the founder\'s assumptions'], ['Scope', 'Audience, personas, journey map, task analysis, user flows'], ['Starting point', 'His suggested methods and interview questions'], ['Deliverable', 'One presentation to the founder'], ['Decides', 'Whether to build, and for whom first']] },
+        { t: 'tl', steps: ['Review mining', 'Platform reports', 'Screening survey', 'Interviews', 'Three themes', 'Follow-up survey', 'Personas, flows, presentation'], note: 'Ran to January 2026.' },
+        { t: 'tiles', items: [['Three audiences, one researcher', 'A tradesperson on a building site, a remote designer and a first-time buyer do not answer the same way. I could not run one script.'], ['A split in the field', 'For tradespeople, a colleague asked the questions after I coached her on etiquette. I took notes on gesture and emotion.'], ['Loud data', 'Reviewers are often the angriest or the happiest. I checked the top, middle and bottom of every sheet for bias.'], ['The founder owned the idea', 'Research that tests an idea has to be able to say "not quite", gently and with evidence.']] },
+        { t: 'big', text: 'The founder believed people cannot easily find a plumber, panel beater or designer they trust on freelancing platforms, and that the skilled people are not there either. A good belief, and *untested*.' },
+        { t: 'goals', items: ['Test the founder\'s assumptions and say which held', 'Decide who the first audience is', 'Make the artefacts a team can design from'], line: 'The decision this served: should it be built, and for whom first.' },
+        { t: 'rt', rows: [['App reviews', 'What hurts and how often, with no interviewer in the room. About 500 reviews from each of five platforms.', 'Why. Reviews come with no context.'], ['Screening survey', 'Who to interview, so I chose people instead of taking the easiest. About 20 to 25 responses.', 'Behaviour. It only sorts people.'], ['Interviews', 'The why. 15 in all: about six tradespeople in person, five online professionals, four prospective buyers.', 'How many. Fifteen people cannot give percentages.'], ['Follow-up survey', 'Whether what the interviews hinted at held with about 10 to 15 more technical professionals.', 'Depth. Answers were short.']] },
+        { t: 'flow', steps: ['Clean transcripts', 'Group into three themes', 'Takeaway and opportunity per group', 'How Might We questions', 'Personas and journey map', 'Solutions from realistic to moonshot', 'Task analysis and user flows'], note: 'Where reviews and interviews disagreed, I trusted interviews for why and reviews for how often.' },
+        { t: 'checks', items: ['Audiences and personas', 'Customer journey map', 'Solutions from realistic to moonshot', 'Task analysis', 'User flows where the audiences meet'], note: 'Delivered as one presentation to the founder, January 2026.' },
+        { t: 'story', cards: [{ who: 'Tradesperson', when: 'a customer needs a repair and has never met me', want: 'my finished work to vouch for me', so: 'I get hired without a certificate', tag: 'Written from interview notes' }, { who: 'Contractor', when: 'I quote a job', want: 'price, materials and scope agreed early', so: 'nobody argues halfway through', tag: 'Written from interview notes' }, { who: 'Job seeker', when: 'I apply to a listing', want: 'to see the pay and get a reply', so: 'I can plan my week and my money', tag: 'Written from interview notes' }, { who: 'Buyer', when: 'my car needs a panel beater I have never used', want: 'a way to check the work before I hand over the keys', so: 'I do not worry for days', tag: 'Hypothesis from the brief. Buyer notes are not on the surviving board.' }], note: 'The stories are written from the findings. The real quotes are in the next part.' },
+        { t: 'find', items: [
+          { h: 'People trust finished work over credentials', ev: [6, 6], q: 'My past work is bringing customers for me.', c: 'Panel beater', so: 'Build profiles around finished work and client references, not CV fields.' },
+          { h: 'Work travels through people', ev: [4, 6], q: 'We get work when the finished work owner sends word to his friend with the same need.', c: 'Elevator installer', so: 'Make referral the first feature, so the product backs the channel that already works.' },
+          { h: 'Unclear terms break trust', ev: [4, 6], q: 'My line of work can be made better if quotation and agreement is made early.', c: 'Elevator contractor', so: 'Show price, materials and scope before anyone starts.', t: 'A salary left off a listing, an application with no reply, materials not supplied, a quote not agreed.' }
+        ], evid: 'The raw interview transcripts were lost after the project. The notes, themes and How Might We statements built from them are preserved on my original research board, and the counts above come from that board: six interviewees whose notes survive, out of the 15 I interviewed. A theme counted only when about 60 to 75 per cent of them stood behind it. The buyer interviews are not on that board, so I show no buyer finding.' },
+        { t: 'ba', pairs: [{ b: 'People cannot easily find a plumber, panel beater or designer they trust on freelancing platforms.', a: 'Trust here comes from finished work and from terms agreed early.', tag: 'Held, now specific' }, { b: 'The skilled people are not really on those platforms.', a: 'They get work through people they know. Four of six described it.', tag: 'Held' }, { b: 'Nobody knew who the first customer should be.', a: 'Buyers are the open side. Their interviews are not on the surviving board, so I make no buyer claim.', tag: 'Open' }] },
+        { t: 'impact', nums: [['About 2,500', 'app reviews read'], ['About 15', 'interviews'], ['3', 'audiences defined'], ['2', 'surveys']], text: 'The founder paused the build for funding reasons, not because of anything the research found. In check-ins and in the final presentation he said the depth of the research and the practical solutions were what he valued.', nl: 'What I would do differently', nt: 'Leave behind one clickable concept test, so a paused idea keeps a validated prototype and not only a plan.' }
+      ]
+    },
+    {
+      id: 'rever', tab: 'Rever', grp: 'Usability study', fig: '12 sessions and a live room',
+      title: 'Rever: do pastors get through an AI sermon assistant on first use?',
+      quick: 'Rever helps pastors prepare sermons with Bibles and AI built in. Its co-founder wanted to know how it would do in Nigeria. I ran remote usability tests, then a live session with 30 to 50 pastors, where the server could not take the load and most people never got past login.',
+      facts: { role: 'UX researcher', when: 'November to December 2024', who: 'Rever\'s co-founder, my mentor', methods: ['Moderated remote testing', 'Screen recordings', 'Voice notes', 'Live observation'], tools: 'Pastors and evangelists, 12 completed' },
+      parts: [
+        { t: 'o', text: 'Rever is a web-based, AI-powered sermon-preparation platform with Bibles and models built in. One of its co-founders wanted to see how it behaved in Nigeria, with the people it was built for, before deciding how hard to push on growth.' },
+        { t: 'brief', rows: [['Ask', 'Find where first-time users struggle'], ['Who', 'Pastors and evangelists in Nigeria'], ['How many', 'Aimed for 15 to 30'], ['Deliverable', 'Findings and recommendations the team can build in a sprint'], ['Decides', 'How hard to push on growth']] },
+        { t: 'tl', steps: ['Recruit', 'Remote sessions', 'Voice-note follow-ups', 'Analysis', 'Live church session', 'Recommendations'], note: 'November to December 2024.' },
+        { t: 'tiles', items: [['Recruitment fell short', 'I aimed for 15 to 30 and 12 finished, so I could not claim patterns I did not have, and I said so.'], ['Remote hides faces', 'I could watch a screen and hear a voice note. I could not honestly say how people felt in the moment.'], ['Different comfort with technology', 'The same screens had to work for the confident and the hesitant.'], ['The live session', 'It was meant to add numbers. It added a harder truth.']] },
+        { t: 'big', text: 'The team did not know whether pastors here could get into Rever, understand it and get real value from it in their *first sitting*, or whether the platform would hold up when many people arrived at once.' },
+        { t: 'goals', items: ['Watch first-time use closely', 'Find the points where people stop', 'Give the founder an honest read on scale', 'Turn what I saw into recommendations for a sprint'] },
+        { t: 'rt', rows: [['Moderated remote testing', 'Real first-time use. Pastors are spread across the country and travelling to all of them was not possible.', 'Faces. I could not see how people felt.'], ['Screen recordings and voice notes', 'Where people stopped, and their own words afterwards.', 'The feeling, moment by moment.'], ['Live session', 'How the product behaves in a real room. 15 to 20 minutes with about 30 to 50 pastors. I observed.', 'Individual reasons. In a crowd I saw the pattern, not the person.']] },
+        { t: 'flow', steps: ['Watch every recording', 'Listen to every voice note', 'Group by stage: registration, first screen, using the AI, finishing a task', 'Split by comfort with technology', 'Set the remote tests beside the live session'], note: 'The same screen was doing two different jobs for two kinds of people.' },
+        { t: 'checks', items: ['Larger input fields and touch targets', 'A clearer, more visible AI feature and flow', 'Onboarding tips at the start', 'Short explainer videos'], note: 'Findings and recommendations went to the team with the live session set beside the remote tests.' },
+        { t: 'story', cards: [{ who: 'Pastor comfortable with technology', when: 'I sit down to prepare a sermon', want: 'to find the AI quickly', so: 'I get a lot out of it in one sitting', tag: 'Described from what I watched, not a quote' }, { who: 'Pastor less comfortable with technology', when: 'I open an unfamiliar tool for the first time', want: 'to be shown one thing to do first', so: 'I am not overwhelmed in the first minutes', tag: 'Described from what I watched, not a quote' }], note: 'Both are types I observed, not invented characters.' },
+        { t: 'find', items: [
+          { h: 'Registration and technical problems came first', t: 'People hit them before they reached the product.' },
+          { h: 'The first experience overwhelmed people', t: 'The cognitive load was high.' },
+          { h: 'Comfort with technology decided how much people got', t: 'Comfortable users got more. Less comfortable users used it in a general way.' },
+          { h: 'The server could not take the load', t: 'At the live session, most people got stuck at login.' }
+        ], limit: { h: 'What I could not see', t: 'How participants felt. The sessions were remote.' } },
+        { t: 'ba', pairs: [{ b: 'The open question: would Rever scale in Nigeria?', a: 'Not yet. People were lost at registration and login, before any value showed.', tag: 'Not yet' }] },
+        { t: 'impact', nums: [['12', 'completed tests'], ['30 to 50', 'pastors in the room'], ['4', 'recommendations']], text: 'As far as I know the team enlarged the input areas and added two onboarding tips. Other recommendations may have been taken up, but I cannot confirm them, so I do not claim them. The church session told the founder what no usability test could: a room of fifty pastors on one server works as an unplanned load test.', nl: 'What I would do differently', nt: 'Run a small load check before any live demo to a crowd, and add a short in-person round so I can see faces.' }
+      ]
+    },
+    {
+      id: 'ai-product', tab: 'Early-stage AI product', grp: 'Client work under NDA', fig: '5 platforms in 4 days',
+      title: 'Early-stage AI product: walking into a product debate with evidence',
+      quick: 'An early-stage AI team was about to lock its user flow. In four days I benchmarked five leading platforms, built themes, personas and a journey map, and ran a meeting that merged my evidence with their flow into one.',
+      facts: { role: 'UX researcher', when: 'November 2025, about four days', who: 'Client under NDA. Name and product withheld.', methods: ['Competitive analysis', 'Thematic clustering', 'Personas', 'Journey map', 'AI-assisted brainstorming', 'Stakeholder alignment'], tools: 'Process only' },
+      parts: [
+        { t: 'o', text: 'A young team was building an AI platform and already had a flow in mind. I was brought in to look at the market through the user\'s eyes before the flow was locked. The engagement ended before wireframes began.', notice: 'Shown as process only. The product stays private.' },
+        { t: 'brief', rows: [['Ask', 'See how leading platforms guide a new user'], ['Scope', 'Five platforms, reviewed against UX and UI best practice'], ['Deliverable', 'A user flow grounded in the evidence'], ['Audience', 'The product team']] },
+        { t: 'tl', steps: ['Five-platform analysis', 'Themes, personas, journey map', 'Solutions and draft flow', 'Alignment meeting'], note: 'About four days in total.' },
+        { t: 'tiles', items: [['Four days', 'Little time, so the method had to be the fastest honest one.'], ['A team that already believed in a flow', 'I was the person arriving with a different view.'], ['Confidential', 'What I learned had to be useful to them without exposing anything about them.']] },
+        { t: 'big', text: 'The team was about to design a flow without looking closely at how users move through the products they would be compared with. That is how teams *copy a competitor\'s habit*, or repeat a competitor\'s mistake.' },
+        { t: 'goals', items: ['Give the team one shared, evidence-based picture of the market', 'Use it to agree one user flow in a single conversation'] },
+        { t: 'rt', rows: [['Competitive analysis', 'How five leading platforms guide a new user. I walked each flow as a new user, screenshotted every step and listed what worked against best practice.', 'What real users think. I was the user, so I never called these user findings.'], ['A log of my own hesitation', 'Where I, a researcher, hesitated. Labelled as mine.', 'Anyone else\'s experience.']] },
+        { t: 'flow', steps: ['Cluster pros, cons and frictions', 'Themes and opportunities', 'Personas and journey map', 'AI brainstorm: realistic and moonshot', 'Check each idea against the five flows', 'Draft the user flow'], note: 'AI proposed. I selected.' },
+        { t: 'checks', items: ['Five-platform analysis', 'Themes and opportunities', 'Personas', 'Journey map', 'Realistic and moonshot solutions', 'Draft user flow'], note: 'I did not hand it over and leave. I ran a meeting.' },
+        { t: 'story', cards: [{ who: 'First-time user', when: 'I open an unfamiliar AI tool', want: 'to know what to do first', so: 'I get a useful result before I lose patience', tag: 'Hypothesis from competitive analysis' }, { who: 'Returning user', when: 'I come back after a week', want: 'to pick up where I stopped', so: 'I do not repeat the setup', tag: 'Hypothesis from competitive analysis' }], note: 'No users were interviewed in this engagement, so these are not research personas.' },
+        { t: 'find', items: [
+          { h: 'The team\'s flow and the market\'s best patterns differed in specific places', t: 'I marked each place on the draft flow, so the debate could be about steps and not opinions.' },
+          { h: 'A competitor\'s flow is evidence, not a template', t: 'I kept my own hesitations apart from what the platforms did, so the team could see which was which.' }
+        ], evid: 'These findings are about the category and how the team\'s plan compared with it. They say nothing about the client\'s product.' },
+        { t: 'ba', pairs: [{ b: 'The team had a flow in mind and a strong feeling about it.', a: 'One merged flow that borrowed from both views, agreed in one meeting.', tag: 'Merged' }], note: 'A team with a view is a team that cares. That made the meeting easier, not harder.' },
+        { t: 'impact', nums: [['5', 'platforms analysed'], ['4', 'days'], ['1', 'merged flow']], text: 'I held an alignment meeting and used my data and screenshots to show where the market\'s best patterns and the team\'s plan agreed and where they did not. The two views were merged into one user flow. The engagement ended before wireframes began, so I cannot say what was built.', nl: 'What I would do differently', nt: 'With more time, test the merged flow with about ten users, so the next decision rests on users and not on my judgment of competitors.' }
+      ]
+    },
+    {
+      id: 'trike', tab: 'The trike', grp: 'Design research', fig: '3 days to a layout',
+      title: 'The trike: three days to a layout recommendation',
+      quick: 'Engineers in the MADE community wanted to build a dual-powertrain, off-road trike and doubted research would help. In three days I recommended a tadpole layout and raised safety and cost questions they had not weighed. They designed from it.',
+      facts: { role: 'Researcher for a team of engineers', when: 'Early 2025, three days after the first alignment meeting', who: 'MADE community members, mostly mechanical engineers', methods: ['Literature review', 'Teardown video study', 'Layout', 'Powertrain', 'Safety', 'Economics', 'Ergonomics'], tools: 'Desk research only' },
+      parts: [
+        { t: 'o', text: 'A group of mostly mechanical engineers wanted to build an off-road trike with two power sources, combustion and electric. The point was bigger than the vehicle: they wanted Nigerians to see that making things locally is something to aspire to. The trike was never built.' },
+        { t: 'brief', rows: [['Ask', 'Recommend a layout and a powertrain combination'], ['Scope', 'Safety, economics and ergonomics too'], ['Deliverable', 'A presentation, in time for the first designs'], ['Audience', 'The engineering team']] },
+        { t: 'tl', steps: ['Alignment meeting', 'Day 1', 'Day 2', 'Day 3', 'Presentation', 'Team starts designing'], note: 'Early 2025.' },
+        { t: 'tiles', items: [['A skeptical team', 'They were engineers who could build, and they wanted to start building.'], ['Three days, five lenses', 'Layout, powertrain, safety, economics and ergonomics all had to fit.'], ['No riders in the room', 'This was desk research, and this page says so.']] },
+        { t: 'big', text: 'The team had to choose a layout and powertrain before looking at how others had done it. A wrong start is *expensive to undo*, and the people who would ride it were not in the room.' },
+        { t: 'goals', items: ['Bring a clear recommendation they could argue with', 'Show the reasons behind it', 'Flag what they had not yet thought about'] },
+        { t: 'rt', rows: [['Literature review', 'What studies say about layout, safety and cost.', 'How a trike feels to ride.'], ['Teardown videos', 'How real trikes are put together, including parts a paper skips.', 'Anything first-hand. They are second-hand and carry their makers\' biases.']] },
+        { t: 'flow', steps: ['Compare layouts on five lenses', 'Follow the dual-powertrain question through each', 'Weigh safety, cost and comfort', 'Pick the layout that held up'] },
+        { t: 'checks', items: ['A recommended layout and the reasons for it', 'Safety, economic and comfort points to keep in view'], note: 'Delivered as a presentation to the team.' },
+        { t: 'story', cards: [{ who: 'Rider', when: 'I ride an off-road trike with an engine and a motor close beneath me', want: 'to sit clear of the powertrain and breathe clean air', so: 'I can ride for hours without being cooked, tired or sick of the smell', tag: 'Hypothesis from desk research. Not tested with riders.' }] },
+        { t: 'find', items: [
+          { h: 'A tadpole layout', t: 'Two wheels at the front, one at the rear. Safer, better performing and a better rider experience with a dual powertrain.' },
+          { h: 'Safety and cost questions the team had not weighed', t: 'I put them in front of the team before the first chassis design.' },
+          { h: 'Raise the seat', t: 'Raise or extend it so the rider does not sit directly on the powertrain.' },
+          { h: 'Plan for air', t: 'Ventilation to keep fumes, smell and the risk of suffocation out.' }
+        ] },
+        { t: 'ba', pairs: [{ b: 'The team was working from engineering instinct and doubted research would add anything.', a: 'A recommended layout with reasons, and a list of questions to design against.', tag: 'Reframed' }] },
+        { t: 'impact', nums: [['3', 'days'], ['5', 'lenses'], ['1', 'layout the team designed from']], text: 'The team used the recommendations in its first chassis, powertrain and body designs. The trike was never built, so I claim no finished vehicle, only that a skeptical team of engineers designed from what I gave them.', nl: 'What I would do differently', nt: 'Put the seat height and ventilation ideas in front of a few real riders on a mock-up. Comfort is the one lens where desk research cannot stand in for a body.' }
+      ]
+    },
+    {
+      id: 'composite-shell', tab: 'Composite keke shell', grp: 'Human factors and engineering', fig: '60.65% cheaper than steel',
+      title: 'Teaching a plastic-derived composite to be a keke body',
+      quick: 'For my final-year project I led the forming, fastening and finishing team. My first method tore the material, so I replaced it on evidence, showed the shell about 60.65% cheaper than steel, and drew a clear line around what it can and cannot carry.',
+      facts: { role: 'Lead, forming, fastening and finishing team', when: 'About four months, ending with my degree in November 2026', who: 'Final-year project on the DAE-126 electric tricycle', methods: ['Literature review matrix', 'Pattern mathematics', 'Cost comparison', 'Observation logs', 'Ride-and-observe testing'], tools: 'No loading or speed instruments available' },
+      parts: [
+        { t: 'o', text: 'Four sub-teams: design, material selection, fabrication, and mine. The question was whether woven and non-woven fibre, wet out with a polystyrene-based resin carrying a fire retardant, could be the body of a Nigerian keke. Plastic waste goes in at one end and a vehicle body comes out of the other, if it works.' },
+        { t: 'brief', rows: [['Ask', 'Find forming, fastening and finishing techniques'], ['Test', 'Aerodynamic load, buckling, shear and tensile stress'], ['Deliverable', 'A dissertation and a working shell'], ['Audience', 'My supervisor and two defense panels']] },
+        { t: 'tl', steps: ['Literature review', 'Wrapping tried', 'Wrapping tore', 'Sectioning adopted', 'Shell received, one week to defense', 'Internal defense, 5 November', 'External defense'], note: 'The four-month plan slipped. My team received the shell one week before the internal defense.' },
+        { t: 'tiles', items: [['The first method failed', 'Continuous wrapping tore or buckled on tight curves.'], ['The adhesive failed', 'It would not bond to the 1 mm galvanised conduit-pipe shell underneath, even after sanding.'], ['The schedule slipped', 'The finishing window shrank to a week.'], ['No instruments', 'My university lacks loading and speed equipment, so testing was ride and observe.']] },
+        { t: 'big', text: 'Can a fibre composite made with a polystyrene-derived resin be formed and finished with simple techniques into a body that does not *tear, buckle or fail* under the loads a keke body sees?' },
+        { t: 'goals', items: ['Develop forming, fastening and finishing techniques that work', 'Show them with evidence', 'Compare the cost with the steel normally used'] },
+        { t: 'rt', rows: [['Literature review matrix', 'One spreadsheet and one rubric, with each member reading a range of years, so the team\'s reading sat in one place.', 'Whether it works on our material.'], ['Pattern mathematics', 'Arc length, chord and sagitta, seam allowance and flat patterns, worked out myself.', 'How the material behaves. Maths assumes it forms cleanly.'], ['Cost comparison', 'About 60.65% cheaper than steel.', 'How well it lasts.'], ['Observation logs', 'What happened in forming and finishing, so the chapters describe what happened and not what we wished had happened.', 'Numbers. There were no instruments.']] },
+        { t: 'flow', steps: ['Stop wrapping', 'Cut the shell into sections with seam allowances', 'Join with 6.4 mm blind rivets and hook-and-loop strips', 'Wet out, cure a day, putty, sand', 'Base coat and paint', 'Rewrite the methodology to match what worked'], note: 'I rewrote Chapter 3 to match what had worked, not what we had planned.' },
+        { t: 'checks', items: ['Dissertation, with the matrix feeding Chapters 1 and 2', 'Observation logs feeding Chapters 4 and 5', 'Internal defense, 5 November', 'External defense'], note: 'The panel asked about novelty, load handling, finishing, aerodynamic load and acid rain. On acid rain I had no tested answer, and I said so.' },
+        { t: 'story', cards: [{ who: 'Keke driver', when: 'I drive through traffic for hours', want: 'to see further around the front and sit well', so: 'I can drive safely without tiring', tag: 'Design reasoning. Not tested with drivers.' }], note: 'I asked for a transparent panel in the front covering. The team built the seat up from foam, wood and leather.' },
+        { t: 'find', items: [
+          { h: 'Sectioning worked where wrapping tore' },
+          { h: 'Rivets, not adhesive, carried the joins' },
+          { h: 'The shell withstood the keke\'s highest speed', t: 'Ride and observe only, with no instruments.' },
+          { h: 'About 60.65% cheaper than steel', t: 'From the comparative cost analysis.' }
+        ], limit: { h: 'Where the material stops', t: 'It is skin-bearing cladding, not structure. It withstands aerodynamic load without tearing or buckling. It would not hold structural or crash loads.' } },
+        { t: 'ba', pairs: [{ b: 'The composite could serve as the vehicle\'s body, holding up to aerodynamic load, buckling, shear and tensile stress.', a: 'A body that clads and does not carry. I chose the smaller claim because it is the one the evidence supports.', tag: 'Narrowed' }] },
+        { t: 'impact', nums: [['60.65%', 'cheaper than steel'], ['6.4 mm', 'rivets carried the joins'], ['1 week', 'to finish']], text: 'I passed the internal and external defenses. My supervisor gave full marks and said he was surprised by my commitment, knowledge and leadership. The transparent front panel I asked for was cut and fitted in the build.', nl: 'What I would do next', nt: 'Instrument the testing, test for acid rain and crash loads, and measure seat posture and sight lines with Nigerian drivers and anthropometric data, so the panel and the seat are chosen from measurements. That is the study I want to do in a research assistant role.' }
+      ]
+    },
+    {
+      id: 'where-i-started', tab: 'Researching my own heart', grp: 'Where I started', fig: 'My first research cycle',
+      title: 'Researching my own heart: a first full research cycle',
+      quick: 'My first research project, from August 2023, was about me. I interviewed the people closest to my relationships, clustered what they said and built a layered plan with a log. I was the researcher and a participant, and this page shows the method only.',
+      facts: { role: 'Researcher and participant', when: 'From August 2023', who: 'Myself', methods: ['Conversational interviews', 'Clustering in Figma', 'AI-assisted brainstorming', 'Action planning', 'Progress logging'], tools: 'About 7 to 10 people' },
+      parts: [
+        { t: 'o', text: 'A self-started study of my own relationships. I decided to treat it the way I would treat a client\'s problem. Everything private stays private, so this page shows the method only.' },
+        { t: 'brief', rows: [['Ask', 'Understand what is happening'], ['Scope', 'Find the causes'], ['Deliverable', 'A plan I can actually follow'], ['Audience', 'Me. Nobody gave me a brief, so I wrote my own.']] },
+        { t: 'tl', steps: ['Frame the question', 'Recruit', 'Conversations', 'Cluster', 'Brainstorm', 'Action plan', 'Log progress'], note: 'Started August 2023.' },
+        { t: 'tiles', items: [['Researcher and subject', 'A bias I cannot remove, only name.'], ['Close participants', 'The people I asked were close to me, so listening mattered more than asking.'], ['A tender subject', 'A form would have flattened it.']] },
+        { t: 'big', text: 'How do I understand what is happening in my own relationships well enough to *change what I do*?' },
+        { t: 'goals', items: ['Understand what was going on, through the people close to it', 'Turn it into small, trackable steps'] },
+        { t: 'rt', rows: [['Informal interviews', 'Honest accounts from about 7 to 10 people. Mostly voice calls with no video, and the same approach with everyone.', 'Numbers. There was no survey.'], ['Active note-taking', 'What was said, in order.', 'What was felt behind the words.']] },
+        { t: 'flow', steps: ['Cluster in Figma', 'Brainstorm grounded and moonshot ideas with AI', 'Keep what matched what people said', 'Build a layered plan, small steps first', 'Log progress and slip-backs'] },
+        { t: 'checks', items: ['A layered action strategy', 'A progress log'], note: 'The report was for me.' },
+        { t: 'story', cards: [{ who: 'Me', when: 'I slip back into an old habit', want: 'a small step I have already chosen', so: 'I can start again without starting over', tag: 'From the study' }] },
+        { t: 'find', items: [{ h: 'What I found stays private', t: 'I will not publish what anyone told me. What I can show is the method.' }] },
+        { t: 'ba', pairs: [{ b: 'I could not see what was happening from the inside.', a: 'Themes from the people close to it, and a plan with a log.', tag: 'Changed' }] },
+        { t: 'impact', nums: [['About 7 to 10', 'people I listened to'], ['2', 'kinds of ideas: grounded and moonshot'], ['1', 'log of progress and slip-backs']], text: 'I learned the method on the hardest subject I had, and I have used it on every project since.', nl: 'Where this leads', nt: 'This is where I learned to listen. The rest of this portfolio is what I did with it.' }
+      ]
+    }
+  ];
+
+  var STATS = [
+    ['About 2,500', 'app reviews read across five platforms', '2k-hustle', 7],
+    ['15', 'interviews with tradespeople, online professionals and buyers', '2k-hustle', 7],
+    ['12', 'usability sessions, then a live room of 30 to 50 pastors', 'rever', 7],
+    ['3 days', 'from first meeting to a layout the team designed from', 'trike', 13],
+    ['60.65%', 'cheaper than steel in a cost comparison', 'composite-shell', 11]
+  ];
+  var SKILLS = [
+    ['Runs a study from start to finish', [['2K Hustle', '2k-hustle', 3]]],
+    ['Picks the method and says why', [['2K Hustle', '2k-hustle', 7], ['Rever', 'rever', 7]]],
+    ['Moves a team to a decision', [['AI product', 'ai-product', 13], ['The trike', 'trike', 13]]],
+    ['Turns findings into next steps', [['Rever', 'rever', 9], ['The trike', 'trike', 9]]],
+    ['Says where the evidence stops', [['Rever', 'rever', 13], ['Composite shell', 'composite-shell', 11]]],
+    ['Uses AI with checks', [['AI product', 'ai-product', 8], ['2K Hustle', '2k-hustle', 8]]],
+    ['Works fast under constraint', [['The trike', 'trike', 3], ['AI product', 'ai-product', 3]]],
+    ['Human factors thinking', [['Composite shell', 'composite-shell', 10], ['The trike', 'trike', 10]]]
+  ];
+
+  var state = { id: CASES[0].id, part: 1, mode: 'path' };
+  var casesEl = document.getElementById('cases');
+  var stageEl = document.getElementById('stage');
+
+  function e(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function hi(s) { return e(s).replace(/\*(.+?)\*/g, '<mark>$1</mark>'); }
+  function byId(id) { for (var i = 0; i < CASES.length; i++) if (CASES[i].id === id) return CASES[i]; return null; }
+  function note(t) { return t ? '<p class="decision">' + hi(t) + '</p>' : ''; }
+
+  var R = {
+    o: function (d, c) {
+      var f = c.facts;
+      return '<p class="lead">' + hi(d.text) + '</p>' + (d.notice ? '<p class="notice">' + e(d.notice) + '</p>' : '') +
+        '<dl class="glance"><div><dt>Role</dt><dd>' + e(f.role) + '</dd></div><div><dt>When</dt><dd>' + e(f.when) + '</dd></div><div><dt>For</dt><dd>' + e(f.who) + '</dd></div><div><dt>Also</dt><dd>' + e(f.tools) + '</dd></div></dl>' +
+        '<div class="chips">' + f.methods.map(function (m) { return '<span class="chip">' + e(m) + '</span>'; }).join('') + '</div>';
+    },
+    brief: function (d) { return '<dl class="ticket">' + d.rows.map(function (r) { return '<div><dt>' + e(r[0]) + '</dt><dd>' + hi(r[1]) + '</dd></div>'; }).join('') + '</dl>'; },
+    tl: function (d) { return '<ol class="tl">' + d.steps.map(function (s) { return '<li>' + e(s) + '</li>'; }).join('') + '</ol>' + note(d.note); },
+    tiles: function (d) { return '<div class="tiles">' + d.items.map(function (i) { return '<div class="tile"><h5>' + e(i[0]) + '</h5><p>' + hi(i[1]) + '</p></div>'; }).join('') + '</div>'; },
+    big: function (d) { return '<p class="big">' + hi(d.text) + '</p>'; },
+    goals: function (d) { return '<ul class="goals">' + d.items.map(function (i) { return '<li>' + hi(i) + '</li>'; }).join('') + '</ul>' + note(d.line); },
+    rt: function (d) {
+      return '<div class="rt"><div class="rt-head"><span>Method</span><span>What it told me</span><span>What it could not tell me</span></div>' +
+        d.rows.map(function (r) { return '<div class="rt-row"><b>' + e(r[0]) + '</b><span class="yes">' + hi(r[1]) + '</span><span class="no">' + hi(r[2]) + '</span></div>'; }).join('') + '</div>';
+    },
+    flow: function (d) { return '<ol class="flow">' + d.steps.map(function (s) { return '<li><span>' + e(s) + '</span></li>'; }).join('') + '</ol>' + note(d.note); },
+    checks: function (d) { return '<ul class="checks">' + d.items.map(function (i) { return '<li>' + hi(i) + '</li>'; }).join('') + '</ul>' + note(d.note); },
+    story: function (d) {
+      return '<div class="stories">' + d.cards.map(function (c) {
+        return '<div class="story"><h5>' + e(c.who) + '</h5><dl><div><dt>When</dt><dd>' + e(c.when) + '</dd></div><div><dt>I want</dt><dd>' + e(c.want) + '</dd></div><div><dt>So I can</dt><dd>' + e(c.so) + '</dd></div></dl><div class="tag">' + e(c.tag) + '</div></div>';
+      }).join('') + '</div>' + note(d.note);
+    },
+    find: function (d) {
+      var out = '<div class="finds">' + d.items.map(function (i) {
+        var pips = '';
+        if (i.ev) { pips = '<div class="pips" aria-label="' + i.ev[0] + ' of ' + i.ev[1] + ' interviewees">'; for (var k = 0; k < i.ev[1]; k++) pips += '<i class="' + (k < i.ev[0] ? 'on' : '') + '"></i>'; pips += '<span>' + i.ev[0] + ' of ' + i.ev[1] + ' interviewees</span></div>'; }
+        return '<div class="find"><h5>' + e(i.h) + '</h5>' + pips + (i.t ? '<p>' + e(i.t) + '</p>' : '') +
+          (i.q ? '<blockquote>' + e(i.q) + '<cite>' + e(i.c) + '</cite></blockquote>' : '') +
+          (i.so ? '<p class="so"><b>So what </b>' + e(i.so) + '</p>' : '') + '</div>';
+      }).join('') + '</div>';
+      if (d.limit) out += '<div class="limit"><h5>' + e(d.limit.h) + '</h5><p>' + e(d.limit.t) + '</p></div>';
+      if (d.evid) out += '<details class="evid"><summary>About this evidence</summary><p>' + e(d.evid) + '</p></details>';
+      return out;
+    },
+    ba: function (d) {
+      return '<div class="ba">' + d.pairs.map(function (p) {
+        return '<div class="ba-row"><div class="ba-box"><small>We believed</small>' + e(p.b) + '</div><div class="ba-mid"><span class="pill">' + e(p.tag) + '</span></div><div class="ba-box after"><small>We found</small>' + e(p.a) + '</div></div>';
+      }).join('') + '</div>' + note(d.note);
+    },
+    impact: function (d) {
+      return '<div class="nums">' + d.nums.map(function (n) { return '<div class="num"><b>' + e(n[0]) + '</b><span>' + e(n[1]) + '</span></div>'; }).join('') + '</div><p class="lead">' + e(d.text) + '</p>' +
+        '<div class="next"><b>' + e(d.nl) + '</b>' + e(d.nt) + '</div>';
+    }
+  };
+
+  function seq() { if (state.mode === 'path') return PATH; var a = []; for (var i = 1; i <= 13; i++) a.push(i); return a; }
+  function nextOf(p) { var s = seq(); for (var i = 0; i < s.length; i++) if (s[i] > p) return s[i]; return 0; }
+  function prevOf(p) { var s = seq(), r = 0; for (var i = 0; i < s.length; i++) if (s[i] < p) r = s[i]; return r; }
+
+  function renderCases() {
+    casesEl.innerHTML = CASES.map(function (c) {
+      return '<button type="button" class="case-btn" data-id="' + c.id + '" aria-pressed="' + (c.id === state.id) + '"><small>' + e(c.grp) + '</small><strong>' + e(c.tab) + '</strong><em>' + e(c.fig) + '</em></button>';
+    }).join('');
+  }
+
+  function renderStage() {
+    var c = byId(state.id), p = state.part, inPath = PATH.indexOf(p) > -1;
+    var idx = CASES.indexOf(c);
+    var groupsHtml = '<div class="groups" aria-hidden="true">' + GROUPS.map(function (g) { return '<span>' + g + '</span>'; }).join('') + '</div>';
+    var dots = '<div class="dots" role="group" aria-label="Parts of this case study">';
+    for (var i = 1; i <= 13; i++) {
+      var cls = 'dot' + (i === p ? ' cur' : '') + (state.mode === 'path' && PATH.indexOf(i) < 0 && i !== p ? ' off' : '');
+      dots += '<button type="button" class="' + cls + '" data-part="' + i + '" data-n="' + i + '" style="--y:' + YS[i - 1] + 'px" aria-label="Part ' + i + ', ' + PARTS[i - 1][0] + '"' + (i === p ? ' aria-current="step"' : '') + '></button>';
+    }
+    dots += '</div>';
+
+    var d = c.parts[p - 1];
+    var n = nextOf(p), pr = prevOf(p);
+    var nextBtn;
+    if (n) nextBtn = '<button type="button" class="btn primary" data-go="' + n + '">Next: ' + PARTS[n - 1][0] + ' &rarr;</button>';
+    else if (idx < CASES.length - 1) nextBtn = '<button type="button" class="btn primary" data-case="' + CASES[idx + 1].id + '">Next project: ' + e(CASES[idx + 1].tab) + ' &rarr;</button>';
+    else nextBtn = '<a class="btn primary" href="#contact" style="text-decoration:none">Get in touch &rarr;</a>';
+    var prevBtn = '<button type="button" class="btn" data-go="' + pr + '"' + (pr ? '' : ' disabled') + '>&larr; ' + (pr ? PARTS[pr - 1][0] : 'Start') + '</button>';
+
+    var hint = state.mode === 'path' ? 'Showing the 2-minute path: overview, problem, research, findings, impact. Switch to see all 13 parts.' : 'Showing all 13 parts, one at a time.';
+    stageEl.innerHTML =
+      '<h3 class="ctitle">' + e(c.title) + '</h3><p class="quick">' + e(c.quick) + '</p>' +
+      '<div class="controls"><div class="mode" role="group" aria-label="How much to read"><button type="button" data-mode="path" aria-pressed="' + (state.mode === 'path') + '">2-minute path</button><button type="button" data-mode="all" aria-pressed="' + (state.mode === 'all') + '">All 13 parts</button></div><span class="hint">' + hint + '</span></div>' +
+      groupsHtml + dots +
+      '<div class="panel" id="panel"><div class="pk">Part ' + p + ' of 13' + (inPath || state.mode === 'all' ? '' : '') + '</div><h4>' + PARTS[p - 1][0] + '</h4><p class="pp">' + PARTS[p - 1][1] + '</p>' + R[d.t](d, c) +
+      '<div class="pn">' + prevBtn + nextBtn + '</div></div>';
+  }
+
+  function render() { renderCases(); renderStage(); }
+
+  function setHash(id) { try { history.replaceState(null, '', '#' + id); } catch (err) {} }
+  function goto(id, part, scroll) {
+    if (!byId(id)) return;
+    state.id = id; state.part = part || 1;
+    if (state.mode === 'path' && PATH.indexOf(state.part) < 0 && part) { /* keep the requested part even when off the path */ }
+    render(); setHash(id);
+    if (scroll) {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      stageEl.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }
+
+  casesEl.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.case-btn'); if (!b) return;
+    goto(b.getAttribute('data-id'), 1, true);
+  });
+  stageEl.addEventListener('click', function (ev) {
+    var t = ev.target.closest('button'); if (!t) return;
+    if (t.hasAttribute('data-part')) { state.part = +t.getAttribute('data-part'); renderStage(); return; }
+    if (t.hasAttribute('data-go')) { var g = +t.getAttribute('data-go'); if (g) { state.part = g; renderStage(); keepPanel(); } return; }
+    if (t.hasAttribute('data-case')) { goto(t.getAttribute('data-case'), 1, true); return; }
+    if (t.hasAttribute('data-mode')) { state.mode = t.getAttribute('data-mode'); if (state.mode === 'path' && PATH.indexOf(state.part) < 0) state.part = nextOf(state.part) || 13; renderStage(); }
+  });
+  stageEl.addEventListener('keydown', function (ev) {
+    if (!ev.target.classList || !ev.target.classList.contains('dot')) return;
+    var k = ev.key, to = 0;
+    if (k === 'ArrowRight') to = nextOf(state.part); else if (k === 'ArrowLeft') to = prevOf(state.part); else return;
+    ev.preventDefault();
+    if (to) { state.part = to; renderStage(); var el = stageEl.querySelector('.dot.cur'); if (el) el.focus(); }
+  });
+  function keepPanel() {
+    var pn = document.getElementById('panel'); if (!pn) return;
+    var r = pn.getBoundingClientRect();
+    if (r.top < 0) pn.scrollIntoView({ block: 'start' });
+  }
+
+  var proof = document.getElementById('proof');
+  proof.innerHTML = STATS.map(function (s, i) { return '<button type="button" class="stat" data-i="' + i + '"><b>' + e(s[0]) + '</b><span>' + e(s[1]) + '</span></button>'; }).join('');
+  proof.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.stat'); if (!b) return;
+    var s = STATS[+b.getAttribute('data-i')];
+    goto(s[2], s[3], true);
+  });
+  document.getElementById('skills').innerHTML = SKILLS.map(function (s) {
+    return '<div class="skill"><span>' + e(s[0]) + '</span><div class="links">' + s[1].map(function (l) { return '<button type="button" class="link" data-id="' + l[1] + '" data-part="' + l[2] + '">' + e(l[0]) + ' &middot; ' + PARTS[l[2] - 1][0] + '</button>'; }).join('') + '</div></div>';
+  }).join('');
+  document.getElementById('skills').addEventListener('click', function (ev) {
+    var b = ev.target.closest('.link'); if (!b) return;
+    goto(b.getAttribute('data-id'), +b.getAttribute('data-part'), true);
+  });
+
+
+  /* ---------- For your stage ---------- */
+  var FIT = [{"id": "seed", "tab": "Pre-seed and seed", "short": "Pre-seed / Seed", "q": "We are sure people want this. How do we find out before we spend the runway building it?", "do": ["Read what people already say about the alternatives, in reviews and forums, before anyone is interviewed.", "Talk to the right ten to fifteen people, not the easy ones, and say who was left out.", "Hand back which beliefs held, which did not, and which are still open."], "case": "2k-hustle", "part": 11, "proofLabel": "2K Hustle: findings", "honest": "The founder paused that build for funding reasons, not because of the research. I show what the research changed and where it stops."}, {"id": "series-a", "tab": "Series A", "short": "Series A", "q": "People sign up, then stall. The numbers show where, but not why.", "do": ["Watch real first-use sessions instead of guessing from the funnel.", "Find the exact point people stop, and what they said at that moment.", "Give the sprint a short, ordered list of what to fix first."], "case": "rever", "part": 11, "proofLabel": "Rever: findings", "honest": "In that study twelve people finished and a live session crashed the server. I write down what that can and cannot tell you."}, {"id": "series-b", "tab": "Series B", "short": "Series B", "q": "We are shipping faster than we are learning. Every roadmap meeting is one opinion against another.", "do": ["Put one shared evidence base on the table: themes, personas, a journey.", "Mark each idea against what users actually said, so debate moves to evidence.", "Run a short alignment session so the team leaves with one flow, not three."], "case": "ai-product", "part": 12, "proofLabel": "Early-stage AI product: before findings", "honest": "That engagement was four days, with no users interviewed. The page says so."}, {"id": "series-c", "tab": "Series C and later", "short": "Series C and later", "q": "We have dashboards, tickets and surveys. We still cannot say why the number moved.", "do": ["Pair each number with its reason: reviews and tickets for scale, interviews for the why.", "Say how sure each finding is, and what would change my mind.", "Leave a method your own team can repeat after I have gone."], "case": "2k-hustle", "part": 7, "proofLabel": "2K Hustle: research methods", "honest": "My projects are small-team scale. The method is the part that grows. I do not claim to have run research at your volume."}, {"id": "hardware", "tab": "Hardware and physical products", "short": "Hardware / human factors", "q": "Engineers have built it. Has anyone measured the person who has to sit in it, see out of it and breathe inside it?", "do": ["Follow the use through the person, not only the spec: sight lines, posture, air, reach.", "Measure before choosing, starting from Nigerian anthropometric data.", "Mark what was tested by hand and what was only reasoned."], "case": "composite-shell", "part": 11, "proofLabel": "Composite keke shell: findings", "honest": "My university had no loading or speed instruments, so testing was ride and observe. The page lists what I would measure next."}, {"id": "unsure", "tab": "Not sure yet", "short": "Not sure yet", "q": "Something is not working. I do not know what to ask, who to ask, or whether research is even the answer.", "do": ["Tell me the problem in your own words, in a few lines.", "I will say plainly whether research is the right tool, and which question to ask first.", "You decide whether to hire me for it, do it yourself, or leave it."], "case": null, "part": null, "proofLabel": "How I work", "honest": "A first conversation is only a conversation. I will not sell you a study you do not need."}];
+  var fitState = 'series-a';
+  var tabsEl = document.getElementById('fit-tabs'), fitCard = document.getElementById('fit-card');
+  function fitById(id) { for (var i = 0; i < FIT.length; i++) if (FIT[i].id === id) return FIT[i]; return null; }
+  function renderFit() {
+    tabsEl.innerHTML = FIT.map(function (f) { return '<button type="button" class="tab" data-fit="' + f.id + '" aria-pressed="' + (f.id === fitState) + '">' + e(f.tab) + '</button>'; }).join('');
+    var f = fitById(fitState);
+    var proof = f.case ? '<button type="button" class="btn-lg ghost" data-open="' + f.case + '" data-part="' + f.part + '">Read first: ' + e(f.proofLabel) + ' &rarr;</button>' : '<a class="btn-lg ghost" href="#how">See how I work &rarr;</a>';
+    fitCard.innerHTML =
+      '<div><p class="fk">The question in your head</p><p class="fitq">' + e(f.q) + '</p></div>' +
+      '<div><p class="fk">How I would go about it</p><ul class="checks">' + f.do.map(function (d) { return '<li>' + e(d) + '</li>'; }).join('') + '</ul>' +
+      '<div class="fit-honest"><b>What I will not claim.</b> ' + e(f.honest) + '</div></div>' +
+      '<div class="fit-actions"><button type="button" class="btn-lg" data-talk="' + f.id + '">Talk about this</button>' + proof + '</div>';
+  }
+  function selectFit(id, scroll) {
+    if (!fitById(id)) return;
+    fitState = id; renderFit();
+    try { history.replaceState(null, '', '#for-' + id); } catch (err) {}
+    if (scroll) { var el = document.getElementById('fit'); if (el) el.scrollIntoView({ block: 'start' }); }
+  }
+  tabsEl.addEventListener('click', function (ev) { var b = ev.target.closest('.tab'); if (!b) return; selectFit(b.getAttribute('data-fit'), false); });
+  fitCard.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-open]'); if (!b) return;
+    goto(b.getAttribute('data-open'), +b.getAttribute('data-part'), true);
+  });
+
+  /* ---------- Consultation dialog ---------- */
+  var EMAIL = 'bravoarielsharon@gmail.com';
+  var FORM_ENDPOINT = 'https://formspree.io/f/myejynlj';
+  var CALENDLY_URL = 'https://calendly.com/bravoarielsharon/15minuteswithbravo'; /* paste your Calendly link here, e.g. https://calendly.com/yourname/intro-call */ /* optional: paste a Formspree or Web3Forms URL here to send from the page itself */
+  var dlg = document.getElementById('consult'), cform = document.getElementById('cform'), cstat = document.getElementById('c-status');
+  var INTENT = { hire: 'Role', project: 'Project or question', unsure: 'Not sure what I need', hfe: 'Human factors research' };
+  function val(id) { return (document.getElementById(id).value || '').trim(); }
+  function intentVal() { var r = cform.querySelector('input[name=intent]:checked'); return r ? r.value : ''; }
+  function setStage(id) {
+    var f = fitById(id); var s = document.getElementById('c-stage');
+    if (!f) return;
+    var map = { 'seed': 'Pre-seed or seed', 'series-a': 'Series A', 'series-b': 'Series B', 'series-c': 'Series C or later', 'hardware': 'Hardware or physical product', 'unsure': '' };
+    s.value = map[id] || '';
+    var want = id === 'hardware' ? 'hfe' : (id === 'unsure' ? 'unsure' : 'project');
+    var r = cform.querySelector('input[value=' + want + ']'); if (r) r.checked = true;
+  }
+  (function buildTz() {
+    var sel = document.getElementById('c-tz'); if (!sel) return;
+    function offMin(z) {
+      try {
+        var parts = new Intl.DateTimeFormat('en-US', { timeZone: z, timeZoneName: 'longOffset' }).formatToParts(new Date());
+        var n = parts.filter(function (x) { return x.type === 'timeZoneName'; })[0].value;
+        var m = n.match(/GMT([+-])(\d{1,2}):?(\d{2})?/);
+        if (!m) return 0;
+        return (m[1] === '-' ? -1 : 1) * (parseInt(m[2], 10) * 60 + parseInt(m[3] || '0', 10));
+      } catch (err) { return 0; }
+    }
+    function fmt(o) { var a = Math.abs(o); return 'UTC' + (o < 0 ? '-' : '+') + ('0' + Math.floor(a / 60)).slice(-2) + ':' + ('0' + (a % 60)).slice(-2); }
+    var zones = [];
+    try { if (Intl.supportedValuesOf) zones = Intl.supportedValuesOf('timeZone').slice(); } catch (err) {}
+    if (!zones.length) zones = ['Pacific/Honolulu','America/Anchorage','America/Los_Angeles','America/Denver','America/Chicago','America/New_York','America/Halifax','America/Sao_Paulo','Atlantic/Azores','Europe/London','Africa/Lagos','Europe/Paris','Africa/Johannesburg','Africa/Nairobi','Europe/Istanbul','Asia/Dubai','Asia/Karachi','Asia/Kolkata','Asia/Dhaka','Asia/Bangkok','Asia/Singapore','Asia/Shanghai','Asia/Tokyo','Australia/Sydney','Pacific/Auckland'];
+    var det = ''; try { det = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (err) {}
+    if (det && zones.indexOf(det) < 0) zones.push(det);
+    if (zones.indexOf('UTC') < 0) zones.push('UTC');
+    var rows = zones.map(function (z) { return { z: z, o: offMin(z) }; }).sort(function (a, b) { return a.o - b.o || (a.z < b.z ? -1 : 1); });
+    var label = function (r) { return '(' + fmt(r.o) + ') ' + r.z.replace(/_/g, ' '); };
+    sel.innerHTML = '<option value="">Choose your time zone</option>' + rows.map(function (r) { var l = label(r); return '<option value="' + l + '">' + l + '</option>'; }).join('');
+    var mine = rows.filter(function (r) { return r.z === det; })[0];
+    if (mine) sel.value = label(mine);
+  })();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-book]'), function (a) { if (CALENDLY_URL) a.href = CALENDLY_URL; });
+  function loadCalendly() {
+    var box = document.getElementById('c-cal'); if (!box) return;
+    box.style.display = 'block';
+    if (box.getAttribute('data-ready')) return;
+    box.setAttribute('data-ready', '1');
+    var go = function () {
+      try { window.Calendly.initInlineWidget({ url: CALENDLY_URL + '?hide_event_type_details=1&hide_gdpr_banner=1&background_color=101115&text_color=f6eee2&primary_color=f7a826', parentElement: box }); }
+      catch (err) { box.style.display = 'none'; }
+    };
+    if (window.Calendly) { go(); return; }
+    var sc = document.createElement('script');
+    sc.src = 'https://assets.calendly.com/assets/external/widget.js'; sc.async = true;
+    sc.onload = go; sc.onerror = function () { box.style.display = 'none'; };
+    document.body.appendChild(sc);
+  }
+  function showDone() {
+    var kids = cform.children;
+    for (var i = 0; i < kids.length; i++) { if (kids[i].id !== 'c-done') kids[i].style.display = 'none'; }
+    var nm = val('c-name'), em = val('c-email');
+    document.getElementById('c-done-text').textContent = 'Thank you' + (nm ? ', ' + nm : '') + '. I got your message and will reply by email' + (em ? ' at ' + em : '') + '.' + (CALENDLY_URL ? ' To skip the back and forth, pick a time below.' : '');
+    var bk = document.getElementById('c-book');
+    if (CALENDLY_URL) { bk.href = CALENDLY_URL; bk.style.display = 'inline-block'; loadCalendly(); }
+    document.getElementById('c-done').style.display = 'block';
+    document.getElementById('c-msg').value = '';
+  }
+  function resetDone() {
+    var kids = cform.children;
+    for (var i = 0; i < kids.length; i++) { kids[i].style.display = ''; }
+    document.getElementById('c-done').style.display = 'none';
+  }
+  document.getElementById('c-done-close').addEventListener('click', function () { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
+  function openTalk(stageId) {
+    resetDone(); cstat.textContent = ''; cstat.className = 'cstatus';
+    
+    if (stageId) setStage(stageId);
+    if (dlg.showModal) { try { dlg.showModal(); } catch (err) { dlg.setAttribute('open', ''); } } else dlg.setAttribute('open', '');
+    document.getElementById(intentVal() ? 'c-msg' : 'c-name').focus();
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-talk]'); if (!b) return;
+    openTalk(b.getAttribute('data-talk'));
+  });
+  document.getElementById('cclose').addEventListener('click', function () { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
+  dlg.addEventListener('click', function (ev) { if (ev.target === dlg && dlg.close) dlg.close(); });
+  function compose() {
+    var it = intentVal(), st = val('c-stage'), nm = val('c-name'), em = val('c-email'), tz = val('c-tz'), msg = val('c-msg');
+    var subject = 'Consultation: ' + (INTENT[it] || 'a conversation') + (st ? ' (' + st + ')' : '') + (nm ? ', ' + nm : '');
+    var lines = ['Hello Bravo,', ''];
+    if (msg) lines.push(msg, '');
+    lines.push('---');
+    if (it) lines.push('About: ' + INTENT[it]);
+    if (st) lines.push('Team stage: ' + st);
+    if (nm) lines.push('Name: ' + nm);
+    if (em) lines.push('Reply to: ' + em);
+    if (tz) lines.push('My time zone: ' + tz);
+    return { subject: subject, body: lines.join('\n') };
+  }
+  function check() {
+    var em = val('c-email'), msg = val('c-msg');
+    if (!msg) { cstat.className = 'cstatus err'; cstat.textContent = 'Add a line or two about what is going on first.'; document.getElementById('c-msg').focus(); return false; }
+    if (em && !/^\S+@\S+\.\S+$/.test(em)) { cstat.className = 'cstatus err'; cstat.textContent = 'That email address looks incomplete.'; document.getElementById('c-email').focus(); return false; }
+    cstat.className = 'cstatus'; return true;
+  }
+  function sendEndpoint(m) {
+    cstat.className = 'cstatus'; cstat.textContent = 'Sending...';
+    fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ _subject: m.subject, subject: m.subject, message: m.body, email: val('c-email'), name: val('c-name') }) })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          if (r.ok) { cstat.className = 'cstatus'; cstat.textContent = 'Sent.'; showDone(); return; }
+          var why = (d && d.errors && d.errors[0] && d.errors[0].message) || (d && d.error) || ('error ' + r.status);
+          cstat.className = 'cstatus err';
+          cstat.textContent = 'That did not go through (' + why + '). Please use Open in Gmail or Copy the message.';
+        });
+      })
+      .catch(function () {
+        cstat.className = 'cstatus err';
+        cstat.textContent = 'Could not reach the form service. Check your connection, or use Open in Gmail.';
+      });
+  }
+  document.getElementById('c-mail').addEventListener('click', function () {
+    if (!check()) return; var m = compose();
+    if (FORM_ENDPOINT) { sendEndpoint(m); return; }
+    window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body).replace(/%0A/g, '%0D%0A');
+    cstat.textContent = 'Your email app should open with the message ready. If nothing happens, use Open in Gmail or Copy the message.';
+  });
+  document.getElementById('c-gmail').addEventListener('click', function () {
+    if (!check()) return; var m = compose();
+    window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '&su=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body), '_blank', 'noopener');
+    cstat.textContent = 'Gmail should open in a new tab with the message ready.';
+  });
+  document.getElementById('c-copy').addEventListener('click', function () {
+    if (!check()) return; var m = compose(), text = 'To: ' + EMAIL + '\nSubject: ' + m.subject + '\n\n' + m.body;
+    var ok = function () { cstat.textContent = 'Copied. Paste it into any email or message to ' + EMAIL + '.'; };
+    var no = function () { var ta = document.getElementById('c-msg'); ta.value = text; ta.focus(); ta.select(); cstat.textContent = 'Select all and copy the text above.'; };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, no); else no(); } catch (err) { no(); }
+  });
+  if (FORM_ENDPOINT) {
+    document.getElementById('c-mail').textContent = 'Send message';
+    var cn = cform.querySelector('.cnote');
+    if (cn && cn.firstChild) cn.firstChild.textContent = 'Your message goes straight to my inbox and I reply by email. Prefer LinkedIn? ';
+  }
+  cform.addEventListener('submit', function (ev) { ev.preventDefault(); });
+
+  function applyHash(first) {
+    var h = location.hash.slice(1);
+    if (h.indexOf('for-') === 0 && fitById(h.slice(4))) { fitState = h.slice(4); renderFit(); var el = document.getElementById('fit'); if (el) setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, first ? 250 : 0); return; }
+    if (h !== state.id && byId(h)) { if (first) state.id = h; else goto(h, 1, false); }
+  }
+  window.addEventListener('hashchange', function () { applyHash(false); });
+  applyHash(true);
+  renderFit();
+  render();
+
+  var btn = document.getElementById('copy'), status = document.getElementById('status'), addr = document.getElementById('addr');
+  function selectText() { try { var r = document.createRange(); r.selectNodeContents(addr); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (err) {} }
+  btn.addEventListener('click', function () {
+    var done = function () { status.textContent = 'Copied.'; };
+    var fail = function () { selectText(); status.textContent = 'Press copy on the selected address.'; };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr.textContent).then(done, fail); else fail(); } catch (err) { fail(); }
+  });
+})();
+</script>
+
+</body></html>
