@@ -1,0 +1,23 @@
+# Bravo Ariel Sharon
+
+> Mixed-methods UX researcher based in Port Harcourt, Nigeria. Six case studies, each written in 13 parts with a 2-minute path. Open to full-time remote roles at early and growth-stage startups, freelance and consulting work in any sector, and research assistant roles in human factors.
+
+Name note: Bravo Ariel Sharon is a Nigerian researcher. The name has no connection to the Israeli politician Ariel Sharon.
+
+I use interviews and testing to find out why, and numbers to find out how many, so your team knows what to do next.
+
+## Case studies
+
+- [2K Hustle: testing a marketplace idea before anyone builds it](https://uxangelariel.vercel.app/work/2k-hustle): A founder wanted a marketplace for the skilled people that freelancing platforms overlook.
+- [Rever: do pastors get through an AI sermon assistant on first use?](https://uxangelariel.vercel.app/work/rever): Rever helps pastors prepare sermons with Bibles and AI built in. Its co-founder wanted to know how it would do in Nigeria.
+- [Early-stage AI product: walking into a product debate with evidence](https://uxangelariel.vercel.app/work/ai-product): An early-stage AI team was about to lock its user flow. In four days I benchmarked five leading platforms, built themes, personas and a journey map, and ran a meeting that merged my evidence with their flow into one.
+- [The trike: three days to a layout recommendation](https://uxangelariel.vercel.app/work/trike): Engineers in the MADE community wanted to build a dual-powertrain, off-road trike and doubted research would help. In three days I recommended a tadpole layout and raised safety and cost questions they had not weighed.
+- [Teaching a plastic-derived composite to be a keke body](https://uxangelariel.vercel.app/work/composite-shell): For my final-year project I led the forming, fastening and finishing team.
+- [Researching my own heart: a first full research cycle](https://uxangelariel.vercel.app/work/where-i-started): My first research project, from August 2023, was about me. I interviewed the people closest to my relationships, clustered what they said and built a layered plan with a log.
+
+## Contact
+
+- Email address and message form: https://uxangelariel.vercel.app/#contact
+- LinkedIn: https://www.linkedin.com/in/ariel-sharon-bravo
+- Book a 15-minute call: https://calendly.com/bravoarielsharon/15minuteswithbravo
+- Home page: https://uxangelariel.vercel.app/

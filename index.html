@@ -1,8 +1,35 @@
 <!doctype html>
-<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style><script type="module" src="/main.js"></script></head><body>
-<title>Bravo Sharon Portfolio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap">
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bravo Ariel Sharon | Mixed-methods UX researcher</title>
+<meta name="description" content="Mixed-methods UX researcher in Port Harcourt, Nigeria. Six case studies with real numbers, each in 13 parts. Open to remote, freelance and human factors work.">
+<link rel="canonical" href="https://uxangelariel.vercel.app/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="author" content="Bravo Ariel Sharon">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" id="tc" content="#101115">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bravo Ariel Sharon">
+<meta property="og:title" content="Bravo Ariel Sharon | Mixed-methods UX researcher">
+<meta property="og:description" content="Mixed-methods UX researcher in Port Harcourt, Nigeria. Six case studies with real numbers, each in 13 parts with a 2-minute path.">
+<meta property="og:url" content="https://uxangelariel.vercel.app/">
+<meta property="og:image" content="https://uxangelariel.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bravo Ariel Sharon, mixed-methods UX researcher. Scattered dots settle into a straight line that ends in one amber dot.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bravo Ariel Sharon | Mixed-methods UX researcher">
+<meta name="twitter:description" content="Mixed-methods UX researcher in Port Harcourt, Nigeria. Six case studies with real numbers, each in 13 parts with a 2-minute path.">
+<meta name="twitter:image" content="https://uxangelariel.vercel.app/assets/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap"></noscript>
+<script>(function(){var d=document.documentElement;d.className+=" js";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);}catch(e){}try{var c=navigator.connection||{},lite=false;if(c.saveData)lite=true;if(["slow-2g","2g","3g"].indexOf(c.effectiveType)>-1)lite=true;if(navigator.deviceMemory&&navigator.deviceMemory<=2)lite=true;if(lite)d.className+=" fx-lite";}catch(e){}var m=document.getElementById("tc");if(m&&d.getAttribute("data-theme")==="light")m.setAttribute("content","#F6EEE2");})();</script>
 <style>
 /* Layout: one hero, a proof strip, a project picker, then one case study at a time. Each case is a row of 13 dots (the signal line) that settle from scattered to straight. The reader steps through one part per screen. */
 :root {
@@ -12,7 +39,7 @@
   --line: #D8CDBB;
   --card: #FBF6EC;
   --soft: #EFE3D0;
-  --accent: #A8501F;
+  --accent: #9E491B;
   --signal: #F7A826;
   --data: #2A5BC4;
   --display: "Bitter", Georgia, "Times New Roman", serif;
@@ -289,45 +316,298 @@ dialog#consult::backdrop { background: rgba(16, 17, 21, 0.55); }
 .err { color: var(--accent); }
 footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
 @media (prefers-reduced-motion: reduce) { .panel { animation: none; } .dot::before { transition: none; } }
+
+/* ---------- v5: fixes people circled, plus motion and charts ---------- */
+html { scroll-behavior: smooth; }
+h2, h3, h4 { text-wrap: pretty; }
+.big { font-weight: 400; }
+
+/* identity row with photo */
+.id { display: flex; align-items: center; gap: 16px 20px; margin-bottom: 16px; }
+.id .role { margin: 8px 0 0; }
+.me { flex: none; width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line); background: var(--soft); }
+@media (min-width: 640px) { .me { width: 132px; height: 132px; } .id { gap: 24px; } }
+
+/* nav: same height for links and the Talk pill, so they sit on one line */
+.bar nav { align-items: center; gap: 4px 6px; }
+.bar nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 8px; }
+.bar nav .talk { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; margin-left: 4px; }
+.bar a[aria-current="true"] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--signal); }
+@media (max-width: 520px) { .bar { row-gap: 0; } .bar nav { width: 100%; justify-content: space-between; } .bar nav a { padding: 0 4px; } }
+
+/* proof strip: even rows at every width, no lone tile */
+.proof { grid-template-columns: repeat(6, 1fr); }
+.proof .stat { grid-column: span 2; position: relative; }
+.proof .stat:nth-child(4), .proof .stat:nth-child(5) { grid-column: span 3; }
+@media (min-width: 880px) { .proof { grid-template-columns: repeat(5, 1fr); } .proof .stat, .proof .stat:nth-child(4), .proof .stat:nth-child(5) { grid-column: auto; } }
+@media (max-width: 540px) { .proof { grid-template-columns: repeat(2, 1fr); } .proof .stat, .proof .stat:nth-child(4) { grid-column: auto; } .proof .stat:nth-child(5) { grid-column: 1 / -1; } }
+.stat { transition: border-color .2s, transform .2s, background .2s; }
+.stat:hover { transform: translateY(-2px); }
+.stat:active { transform: scale(.98); }
+.stat::after { content: "\2192"; position: absolute; right: 12px; bottom: 9px; color: var(--signal); opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .2s; }
+.stat:hover::after, .stat:focus-visible::after { opacity: 1; transform: none; }
+
+/* stage tabs fill each row evenly on phones */
+@media (max-width: 560px) { .tab { flex: 1 1 auto; text-align: center; } }
+
+/* buttons and tiles respond to touch */
+.btn-lg, .btn, .tab, .case-btn, .link, button.copy { transition: border-color .2s, background .2s, color .2s, transform .15s; }
+.btn-lg:active, .btn:active, .tab:active, .case-btn:active, .link:active { transform: scale(.97); }
+.btn.primary:not([disabled]):hover { transform: translateX(2px); }
+.case-btn:hover { transform: translateY(-2px); }
+
+/* hero line of dots: settles from scattered to straight, once */
+.signal circle { transform-box: fill-box; transform-origin: center; animation: settle 1.5s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 80ms + 350ms); }
+@keyframes settle { from { transform: translateY(var(--dy, 0px)); } to { transform: none; } }
+
+/* case stepper: dots straighten as you read, and the line fills */
+.dots::before, .dots::after { z-index: 0; }
+.dots::after { content: ""; position: absolute; left: 3.846%; top: 50%; height: 2px; width: calc(92.308% * var(--prog, 0)); background: var(--signal); transition: width .6s cubic-bezier(.2,.7,.2,1); }
+.dot { z-index: 1; }
+.dot::before { transition: background .2s, width .2s, height .2s, margin .2s, transform .6s cubic-bezier(.2,.7,.2,1); }
+@keyframes rise { from { opacity: .35; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* charts built from numbers already on the page */
+.num .viz { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.num .viz i { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--signal); animation: pop .45s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--k, 0) * 40ms + 120ms); }
+.num .viz.days i { width: 14px; height: 10px; border-radius: 3px; background: var(--accent); }
+@keyframes pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+.bars { margin: 0 0 16px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); max-width: 520px; }
+.brow { display: grid; grid-template-columns: 84px 1fr 72px; gap: 10px; align-items: center; font-size: 0.88rem; margin: 6px 0; }
+.brow span { color: var(--muted); }
+.brow i { display: block; height: 14px; border-radius: 4px; background: var(--muted); width: var(--w, 100%); transform-origin: left center; animation: grow .9s cubic-bezier(.2,.7,.2,1) both .15s; }
+.brow i.c { background: var(--signal); animation-delay: .3s; }
+.brow em { font-style: normal; font-weight: 700; text-align: right; }
+.bars small { display: block; margin-top: 8px; color: var(--muted); font-size: 0.78rem; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
+
+.lede2 { margin-top: -4px; }
+.themebtn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s, transform .15s; }
+.themebtn svg { width: 18px; height: 18px; }
+.themebtn:hover { color: var(--fg); border-color: var(--muted); }
+.themebtn:active { transform: scale(.94); }
+/* reveal on scroll (only when JS has switched it on) */
+.rv-on .rv:not(.in) { opacity: 0; transform: translateY(14px); }
+.rv-on .rv { transition: opacity .55s ease var(--d, 0ms), transform .55s ease var(--d, 0ms); }
+@media print { .rv-on .rv:not(.in) { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rv-on .rv:not(.in) { opacity: 1; transform: none; }
+}
+
+/* ================= v6: phone menu, tap sizes, label floors, hero, motion tiers ================= */
+body { margin: 0; }
+.skip { position: absolute; left: 12px; top: -64px; z-index: 80; background: var(--fg); color: var(--bg); padding: 10px 14px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+.skip:focus { top: 10px; }
+a.stat, a.case-btn, a.link { text-decoration: none; color: inherit; }
+a.stat, a.case-btn { display: block; }
+a.link { display: inline-block; }
+.case-btn[aria-current="true"] { border-color: var(--signal); box-shadow: 0 0 0 1px var(--signal); background: var(--card); }
+#addr a { color: inherit; text-decoration-color: var(--line); }
+#addr a:hover { text-decoration-color: var(--accent); }
+
+/* ---- top bar: name on the left, Talk to me and menu on the right ---- */
+.bar { flex-wrap: nowrap; align-items: center; gap: 6px 10px; min-height: 52px; font-size: 0.95rem; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.05rem; color: var(--fg) !important; text-decoration: none; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; margin-right: auto; display: inline-flex; align-items: center; min-height: 44px; }
+.bar nav { order: 2; display: flex; align-items: center; gap: 2px 4px; }
+.bar nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
+.bar .talk { order: 3; white-space: nowrap; flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; margin: 0 0 0 4px; border-radius: 999px; }
+.menubtn { order: 4; display: none; position: relative; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--fg); cursor: pointer; transition: border-color .2s, transform .15s; }
+.menubtn:active { transform: scale(.94); }
+.menubtn i { position: absolute; left: 13px; width: 16px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .22s cubic-bezier(.2,.7,.2,1), opacity .15s; }
+.menubtn i:nth-child(1) { top: 15px; } .menubtn i:nth-child(2) { top: 21px; } .menubtn i:nth-child(3) { top: 27px; }
+.bar.open .menubtn i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.bar.open .menubtn i:nth-child(2) { opacity: 0; }
+.bar.open .menubtn i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.themebtn { width: 44px; height: 44px; }
+.themebtn .tl { display: none; }
+.themebtn svg { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.themebtn.flip svg { transform: rotate(180deg); }
+
+@media (max-width: 720px) {
+  body { padding-top: 0; }
+  .bar { position: sticky; top: 0; z-index: 40; background: var(--bg); min-height: 60px;
+    margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+    padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
+    border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .bar.scrolled, .bar.open { border-bottom-color: var(--line); }
+  .menubtn { display: inline-block; }
+  .brand { font-size: 1rem; }
+  .bar nav { position: absolute; left: 0; right: 0; top: 100%; order: 5; flex-direction: column; align-items: stretch; gap: 0; padding: 4px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 22px 30px -14px rgba(0, 0, 0, .45);
+    visibility: hidden; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity .18s ease, transform .22s cubic-bezier(.2,.7,.2,1), visibility 0s linear .22s; }
+  .bar.open nav { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition-delay: 0s; }
+  .bar nav a { min-height: 52px; padding: 0 2px; font-size: 1.08rem; color: var(--fg); border-top: 1px solid var(--line); }
+  .bar nav a:first-child { border-top: 0; }
+  .bar a[aria-current="true"] { box-shadow: none; color: var(--accent); }
+  .bar nav .themebtn { width: 100%; height: 52px; border: 0; border-top: 1px solid var(--line); border-radius: 0; justify-content: flex-start; gap: 12px; padding: 0 2px; font-size: 1.08rem; color: var(--fg); }
+  .bar nav .themebtn .tl { display: inline; }
+  .bar .talk { margin-left: 0; padding: 0 16px; }
+  section, .stage, #panel { scroll-margin-top: 72px; }
+  section { margin-top: 44px; }
+  .hero { padding-block: 20px 4px; }
+  .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+}
+@media (max-width: 359px) { .brand { font-size: .92rem; } .bar .talk { padding: 0 12px; } }
+
+/* ---- touch targets: at least 44px wherever a finger lands ---- */
+@media (pointer: coarse), (max-width: 720px) {
+  .tab, .btn, button.copy, .link, .mode button, .opts span, summary, .cx { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .tab { padding-inline: 16px; }
+  .link { padding-inline: 14px; }
+  .mode { padding: 2px; }
+  .mode button { padding-inline: 14px; }
+  .cx { width: 44px; right: 8px; top: 8px; }
+  summary { justify-content: flex-start; }
+  #cform input[type=text], #cform input[type=email], #cform select { min-height: 44px; }
+  #contact p a { display: inline-flex; align-items: center; min-height: 44px; }
+  .skills .links { gap: 8px; }
+}
+
+/* ---- label floor: nothing under 12px ---- */
+.case-btn small, .groups, .dot::after, .ticket dt, .glance dt, .tk dt, .rt-head, .next b, .ba-box small, .story dt, .rt-row .yes::before, .rt-row .no::before { font-size: .75rem; }
+.pk, .fk { font-size: .8rem; }
+#cform legend, #cform label.l { font-size: .76rem; }
+.dot::after { top: calc(50% + 12px); }
+.story .tag { font-size: .82rem; }
+
+/* ---- hero picture: scattered dots gain a direction and gather into one big dot ---- */
+.wm { margin: 4px 0 22px; max-width: 440px; }
+.wm .field { --u: 4px; --ar: .714; position: relative; width: 100%; aspect-ratio: 7 / 5; container-type: inline-size; }
+@supports (width: 1cqw) { .wm .field { --u: 1cqw; } }
+.wm .field::before, .wm .field::after { content: ""; position: absolute; left: 50%; top: 50%; border: 1px solid var(--line); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.wm .field::before { width: calc(56 * var(--u)); height: calc(56 * var(--u) * var(--ar)); }
+.wm .field::after { width: calc(96 * var(--u)); height: calc(96 * var(--u) * var(--ar)); opacity: .55; }
+.wm .o { position: absolute; left: 50%; top: 50%; width: 0; height: 0; --tx: calc(var(--x) * 46 * var(--u)); --ty: calc(var(--y) * 46 * var(--u) * var(--ar)); }
+.wm .o b { position: absolute; left: calc(var(--s) / -2); top: calc(var(--s) / -2); width: var(--s); height: var(--s); border-radius: 50%; background: var(--data); opacity: .85; transform: translate(var(--tx), var(--ty)); }
+.wm .o.iv b { background: var(--fg); opacity: .92; }
+/* the 65 dots are drawn after the first paint, so the page appears as fast as before */
+html.js:not(.hero-go) .wm .o { display: none; }
+.wm .field { contain: layout style; }
+.wm .core, .wm .ring { position: absolute; left: 50%; top: 50%; width: calc(20 * var(--u)); aspect-ratio: 1; margin: calc(-10 * var(--u)) 0 0 calc(-10 * var(--u)); border-radius: 50%; }
+.wm .core { background: var(--signal); box-shadow: 0 0 0 calc(2.4 * var(--u)) color-mix(in srgb, var(--signal) 24%, transparent), 0 0 calc(12 * var(--u)) color-mix(in srgb, var(--signal) 32%, transparent); }
+.wm .ring { border: 2px solid var(--signal); opacity: 0; }
+.hero .cta { margin-top: 4px; }
+.hero .chips { margin-top: 2px; }
+.proof { margin-top: 24px; }
+.stat b, .num b { font-variant-numeric: tabular-nums; }
+
+/* ---- motion: full tier only (not for reduced motion, slow connections or weak devices) ---- */
+@keyframes up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes dotin { from { opacity: 0; } to { opacity: 1; } }
+@keyframes swirl { from { transform: rotate(0deg); } to { transform: rotate(var(--w)); } }
+@keyframes pull { 0% { opacity: .9; transform: translate(var(--tx), var(--ty)) scale(1); } 65% { opacity: .9; } 100% { opacity: 0; transform: translate(0, 0) scale(.35); } }
+@keyframes coreup { from { opacity: 0; transform: scale(.12); } to { opacity: 1; transform: none; } }
+@keyframes ringout { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(3); } }
+@keyframes inR { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+@keyframes inL { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: none; } }
+@keyframes inUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.fx-lite) .wm .o { animation: dotin .5s ease both, swirl 1.5s cubic-bezier(.5, 0, .75, .5) both; animation-delay: calc(var(--k, 0) * 11ms + .25s), calc(var(--k, 0) * 14ms + 1.35s); }
+  html:not(.fx-lite) .wm .o b { animation: pull 1.5s cubic-bezier(.45, 0, .2, 1) both; animation-delay: calc(var(--k, 0) * 14ms + 1.35s); }
+  html:not(.fx-lite) .wm .core { animation: coreup 1.3s cubic-bezier(.2, .9, .25, 1.15) 2.3s both; }
+  html:not(.fx-lite) .wm .ring { animation: ringout 1.1s ease-out 3.2s forwards; }
+  html:not(.fx-lite) .hero .cta { animation: up .55s cubic-bezier(.2,.7,.2,1) .24s both; }
+  html:not(.fx-lite) .hero .chips { animation: up .55s cubic-bezier(.2,.7,.2,1) .32s both; }
+  html:not(.fx-lite) .panel.f { animation: inR .34s cubic-bezier(.2,.7,.2,1) both; }
+  html:not(.fx-lite) .panel.b { animation: inL .34s cubic-bezier(.2,.7,.2,1) both; }
+  html:not(.fx-lite) .panel.n { animation: inUp .34s cubic-bezier(.2,.7,.2,1) both; }
+  html:not(.fx-lite) .panel > * { animation: inUp .4s cubic-bezier(.2,.7,.2,1) both; }
+  html:not(.fx-lite) .panel > :nth-child(2) { animation-delay: .04s; }
+  html:not(.fx-lite) .panel > :nth-child(3) { animation-delay: .08s; }
+  html:not(.fx-lite) .panel > :nth-child(4) { animation-delay: .12s; }
+  html:not(.fx-lite) .panel > :nth-child(5) { animation-delay: .16s; }
+  html:not(.fx-lite) .panel > :nth-child(n+6) { animation-delay: .2s; }
+  html:not(.fx-lite) .panel { animation-fill-mode: both; }
+  html:not(.fx-lite) .themebtn.flip svg { transition-duration: .5s; }
+}
+/* lite tier and reduced motion: nothing moves in, everything is simply there */
+html.fx-lite .signal circle, html.fx-lite .num .viz i, html.fx-lite .brow i { animation: none; }
+html.fx-lite .rv-on .rv:not(.in) { opacity: 1; transform: none; }
+
+/* scroll progress */
+.progress { position: fixed; left: 0; top: 0; right: 0; height: 3px; z-index: 70; background: var(--signal); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); pointer-events: none; }
+@media print { .progress, .bar .menubtn { display: none; } }
+
+/* theme change wipe (browsers with view transitions) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; } ::view-transition-new(root) { z-index: 2; }
+
+/* lighter work below the fold: skipped until near the screen */
+#how, #contact { content-visibility: auto; contain-intrinsic-size: auto 560px; }
+
+/* wide screens: the name across the top, words on the left, the gathering dots on the right */
+@media (min-width: 860px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 400px; column-gap: 44px; align-items: start; }
+  .hero > .id, .hero > .proof, .hero > .tap { grid-column: 1 / -1; }
+  .hero > .lede, .hero > .cta, .hero > .chips { grid-column: 1; }
+  .hero > .wm { grid-column: 2; grid-row: 2 / span 4; margin: 0; max-width: none; align-self: center; }
+  .wm .field { aspect-ratio: 5 / 4; --ar: .8; }
+}
+@media (pointer: coarse), (max-width: 720px) { #addr, #addr a { display: inline-flex; align-items: center; min-height: 44px; } }
+.pill { font-size: .75rem; }
+
+/* very narrow phones: keep the name and both buttons on one line */
+@media (max-width: 349px) { .bar .brand { font-size: .82rem; letter-spacing: -.01em; } .bar { gap: 6px; } }
+
+/* no JavaScript: show what the script would have built, as plain stacked content */
+.fit-static { display: none; }
+html:not(.js) .fit-static { display: block; }
+html:not(.js) #fit-tabs, html:not(.js) #fit-card, html:not(.js) button[data-talk], html:not(.js) .menubtn, html:not(.js) .themebtn, html:not(.js) .tap { display: none; }
+.fit-static article { margin-top: 14px; }
+.fit-static h3 { font-size: 1.15rem; margin: 0 0 8px; }
+html:not(.js) .bar { flex-wrap: wrap; }
+html:not(.js) .bar nav { position: static; visibility: visible; opacity: 1; transform: none; pointer-events: auto; flex-direction: row; flex-wrap: wrap; width: 100%; order: 5; padding: 0; border: 0; background: transparent; }
+html:not(.js) .bar nav a { border: 0; font-size: 1rem; color: var(--muted); min-height: 44px; padding: 0 10px; }
+html:not(.js) .stat b, html:not(.js) .num b { opacity: 1; }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://uxangelariel.vercel.app/#website","url":"https://uxangelariel.vercel.app/","name":"Bravo Ariel Sharon, mixed-methods ux researcher","inLanguage":"en","publisher":{"@id":"https://uxangelariel.vercel.app/#person"}},{"@type":"Person","@id":"https://uxangelariel.vercel.app/#person","name":"Bravo Ariel Sharon","alternateName":"Ariel Sharon Bravo","jobTitle":"Mixed-methods UX researcher","url":"https://uxangelariel.vercel.app/","description":"Mixed-methods UX researcher based in Port Harcourt, Nigeria, who uses interviews and testing to find out why, and numbers to find out how many.","address":{"@type":"PostalAddress","addressLocality":"Port Harcourt","addressRegion":"Rivers State","addressCountry":"NG"},"knowsAbout":["UX research","Mixed-methods research","Usability testing","User interviews","Survey design","Human factors"],"sameAs":["https://www.linkedin.com/in/ariel-sharon-bravo"]},{"@type":"ProfilePage","@id":"https://uxangelariel.vercel.app/#profile","url":"https://uxangelariel.vercel.app/","name":"Bravo Ariel Sharon | Mixed-methods UX researcher","description":"Mixed-methods UX researcher in Port Harcourt, Nigeria. Six case studies with real numbers, each in 13 parts. Open to remote, freelance and human factors work.","inLanguage":"en","isPartOf":{"@id":"https://uxangelariel.vercel.app/#website"},"mainEntity":{"@id":"https://uxangelariel.vercel.app/#person"}},{"@type":"ItemList","@id":"https://uxangelariel.vercel.app/#work","name":"Case studies by Bravo Ariel Sharon","itemListElement":[{"@type":"ListItem","position":1,"url":"https://uxangelariel.vercel.app/work/2k-hustle","name":"2K Hustle: testing a marketplace idea before anyone builds it"},{"@type":"ListItem","position":2,"url":"https://uxangelariel.vercel.app/work/rever","name":"Rever: do pastors get through an AI sermon assistant on first use?"},{"@type":"ListItem","position":3,"url":"https://uxangelariel.vercel.app/work/ai-product","name":"Early-stage AI product: walking into a product debate with evidence"},{"@type":"ListItem","position":4,"url":"https://uxangelariel.vercel.app/work/trike","name":"The trike: three days to a layout recommendation"},{"@type":"ListItem","position":5,"url":"https://uxangelariel.vercel.app/work/composite-shell","name":"Teaching a plastic-derived composite to be a keke body"},{"@type":"ListItem","position":6,"url":"https://uxangelariel.vercel.app/work/where-i-started","name":"Researching my own heart: a first full research cycle"}]}]}</script>
+</head>
+<body>
 
+
+<a class="skip" href="#main">Skip to main content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <div class="wrap">
-  <div class="bar">
-    <span>Bravo Ariel Sharon</span>
-    <nav aria-label="Page sections"><a href="#fit">For you</a><a href="#work">Work</a><a href="#how">How I work</a><button type="button" class="talk" data-talk="">Talk to me</button></nav>
-  </div>
+  <header class="bar">
+    <a class="brand" href="#top">Bravo Ariel Sharon</a>
+    <nav id="menu" aria-label="Page sections"><a href="#fit">For you</a><a href="#work">Work</a><a href="#how">How I work</a><button type="button" class="themebtn" id="theme" aria-label="Switch to light theme" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span class="tl">Light theme</span></button></nav>
+    <button type="button" class="talk" data-talk="">Talk to me</button>
+    <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i><i></i></button>
+  </header>
 
-  <header class="hero">
-    <h1>Bravo Ariel Sharon</h1>
-    <div class="role">Mixed-methods UX researcher</div>
-    <p class="lede">I find out what people do and why, then write it up so the team that has to build the thing can act on it.</p>
-    <div class="cta"><button type="button" class="btn-lg" data-talk="">Talk to me</button><a class="btn-lg ghost" data-book href="https://calendly.com/bravoarielsharon/15minuteswithbravo" target="_blank" rel="noopener">Book a call</a><a class="btn-lg ghost" href="#fit">Find your stage</a><a class="btn-lg ghost" href="#work">See the work</a></div>
+  <main id="main">
+  <header class="hero" id="top">
+    <div class="id"><img class="me" src="data:image/jpeg;base64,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" alt="Bravo Ariel Sharon" width="132" height="132" decoding="async"><div><h1>Bravo Ariel Sharon</h1><div class="role">Mixed-methods UX researcher</div></div></div>
+    <p class="lede">I use interviews and testing to find out why, and numbers to find out how many, so your team knows what to do next.</p>
+    <figure class="wm" role="img" aria-label="Many scattered dots drift into one direction and gather into a single large amber dot: many pieces of evidence becoming one clear answer. In the 2K Hustle study, 15 larger dots stand for the interviews and 50 smaller dots for about 2,500 app reviews.">
+      <div class="field" aria-hidden="true"><i class="o iv" style="--x:0.917;--y:-0.307;--w:99deg;--k:42;--s:11px"><b></b></i><i class="o iv" style="--x:-0.899;--y:0.326;--w:80deg;--k:64;--s:10px"><b></b></i><i class="o iv" style="--x:0.395;--y:0.876;--w:78deg;--k:62;--s:10px"><b></b></i><i class="o iv" style="--x:-0.171;--y:-0.892;--w:94deg;--k:55;--s:10px"><b></b></i><i class="o iv" style="--x:-0.714;--y:-0.347;--w:111deg;--k:50;--s:10px"><b></b></i><i class="o iv" style="--x:-0.199;--y:0.331;--w:83deg;--k:4;--s:9px"><b></b></i><i class="o iv" style="--x:0.484;--y:-0.731;--w:89deg;--k:37;--s:9px"><b></b></i><i class="o iv" style="--x:0.901;--y:0.326;--w:102deg;--k:38;--s:9px"><b></b></i><i class="o iv" style="--x:0.006;--y:-0.413;--w:89deg;--k:1;--s:10px"><b></b></i><i class="o iv" style="--x:-0.509;--y:0.761;--w:77deg;--k:19;--s:12px"><b></b></i><i class="o iv" style="--x:0.437;--y:0.037;--w:112deg;--k:6;--s:12px"><b></b></i><i class="o iv" style="--x:-0.415;--y:-0.027;--w:89deg;--k:7;--s:10px"><b></b></i><i class="o iv" style="--x:-0.537;--y:-0.74;--w:70deg;--k:52;--s:12px"><b></b></i><i class="o iv" style="--x:-0.075;--y:0.828;--w:108deg;--k:58;--s:10px"><b></b></i><i class="o iv" style="--x:-0.986;--y:-0.034;--w:113deg;--k:60;--s:12px"><b></b></i><i class="o" style="--x:0.306;--y:0.398;--w:70deg;--k:25;--s:7px"><b></b></i><i class="o" style="--x:0.565;--y:-0.412;--w:86deg;--k:33;--s:6px"><b></b></i><i class="o" style="--x:0.673;--y:0.701;--w:79deg;--k:63;--s:7px"><b></b></i><i class="o" style="--x:0.203;--y:-0.856;--w:94deg;--k:28;--s:6px"><b></b></i><i class="o" style="--x:0.823;--y:0.033;--w:92deg;--k:31;--s:6px"><b></b></i><i class="o" style="--x:-0.405;--y:-0.36;--w:81deg;--k:15;--s:6px"><b></b></i><i class="o" style="--x:-0.603;--y:0.28;--w:71deg;--k:46;--s:8px"><b></b></i><i class="o" style="--x:-0.742;--y:0.577;--w:95deg;--k:54;--s:5px"><b></b></i><i class="o" style="--x:-0.224;--y:-0.61;--w:105deg;--k:30;--s:7px"><b></b></i><i class="o" style="--x:-0.002;--y:0.511;--w:77deg;--k:3;--s:5px"><b></b></i><i class="o" style="--x:0.296;--y:-0.462;--w:79deg;--k:32;--s:6px"><b></b></i><i class="o" style="--x:-0.245;--y:0.621;--w:77deg;--k:11;--s:6px"><b></b></i><i class="o" style="--x:-0.723;--y:0.068;--w:104deg;--k:43;--s:5px"><b></b></i><i class="o" style="--x:0.46;--y:0.644;--w:73deg;--k:17;--s:7px"><b></b></i><i class="o" style="--x:0.798;--y:-0.577;--w:104deg;--k:51;--s:6px"><b></b></i><i class="o" style="--x:0.577;--y:0.268;--w:102deg;--k:21;--s:7px"><b></b></i><i class="o" style="--x:0.191;--y:0.7;--w:80deg;--k:12;--s:7px"><b></b></i><i class="o" style="--x:0.586;--y:-0.132;--w:108deg;--k:5;--s:8px"><b></b></i><i class="o" style="--x:0.341;--y:-0.216;--w:70deg;--k:13;--s:7px"><b></b></i><i class="o" style="--x:-0.749;--y:-0.59;--w:73deg;--k:61;--s:5px"><b></b></i><i class="o" style="--x:-0.452;--y:0.473;--w:101deg;--k:44;--s:7px"><b></b></i><i class="o" style="--x:0.772;--y:0.523;--w:97deg;--k:20;--s:5px"><b></b></i><i class="o" style="--x:0.052;--y:-0.668;--w:101deg;--k:41;--s:6px"><b></b></i><i class="o" style="--x:0.207;--y:0.975;--w:108deg;--k:53;--s:5px"><b></b></i><i class="o" style="--x:0.96;--y:0.153;--w:92deg;--k:34;--s:6px"><b></b></i><i class="o" style="--x:-0.509;--y:-0.502;--w:82deg;--k:48;--s:5px"><b></b></i><i class="o" style="--x:-0.171;--y:-0.444;--w:103deg;--k:16;--s:6px"><b></b></i><i class="o" style="--x:-0.281;--y:0.83;--w:102deg;--k:14;--s:8px"><b></b></i><i class="o" style="--x:-0.6;--y:-0.152;--w:79deg;--k:9;--s:7px"><b></b></i><i class="o" style="--x:-0.919;--y:-0.291;--w:114deg;--k:57;--s:5px"><b></b></i><i class="o" style="--x:-0.009;--y:0.988;--w:77deg;--k:39;--s:6px"><b></b></i><i class="o" style="--x:0.74;--y:-0.188;--w:92deg;--k:35;--s:7px"><b></b></i><i class="o" style="--x:0.327;--y:0.209;--w:89deg;--k:0;--s:7px"><b></b></i><i class="o" style="--x:0.275;--y:-0.642;--w:109deg;--k:27;--s:6px"><b></b></i><i class="o" style="--x:-0.364;--y:0.264;--w:84deg;--k:10;--s:8px"><b></b></i><i class="o" style="--x:0.466;--y:0.469;--w:84deg;--k:40;--s:5px"><b></b></i><i class="o" style="--x:-0.767;--y:-0.103;--w:110deg;--k:23;--s:7px"><b></b></i><i class="o" style="--x:0.657;--y:-0.677;--w:101deg;--k:59;--s:8px"><b></b></i><i class="o" style="--x:-0.473;--y:0.107;--w:111deg;--k:2;--s:5px"><b></b></i><i class="o" style="--x:-0.883;--y:0.136;--w:91deg;--k:36;--s:6px"><b></b></i><i class="o" style="--x:0.191;--y:0.503;--w:96deg;--k:18;--s:6px"><b></b></i><i class="o" style="--x:-0.73;--y:0.395;--w:114deg;--k:8;--s:8px"><b></b></i><i class="o" style="--x:0.739;--y:-0.355;--w:97deg;--k:45;--s:6px"><b></b></i><i class="o" style="--x:-0.359;--y:-0.736;--w:81deg;--k:22;--s:6px"><b></b></i><i class="o" style="--x:-0.413;--y:0.629;--w:93deg;--k:49;--s:5px"><b></b></i><i class="o" style="--x:0.981;--y:-0.098;--w:110deg;--k:56;--s:5px"><b></b></i><i class="o" style="--x:0.398;--y:-0.893;--w:84deg;--k:26;--s:5px"><b></b></i><i class="o" style="--x:-0.846;--y:-0.442;--w:100deg;--k:47;--s:8px"><b></b></i><i class="o" style="--x:0.658;--y:0.071;--w:93deg;--k:29;--s:6px"><b></b></i><i class="o" style="--x:0.014;--y:-0.946;--w:76deg;--k:24;--s:5px"><b></b></i><span class="core"></span><span class="ring"></span></div>
+    </figure>
+    <div class="cta"><button type="button" class="btn-lg" data-talk="">Talk to me</button><a class="btn-lg ghost" href="#work">See the work</a></div>
     <div class="chips">
       <span class="chip">Full-time at early and growth-stage startups</span>
       <span class="chip">Freelance and consulting, any sector</span>
       <span class="chip">Research assistant roles in human factors</span>
       <span class="chip">Port Harcourt, Nigeria. Remote.</span>
     </div>
-    <svg class="signal" viewBox="0 0 640 30" role="img" aria-label="Scattered dots settling into a straight line that ends in an amber dot">
-      <line x1="10" y1="15" x2="630" y2="15"/>
-      <circle cx="12" cy="6" r="4"/><circle cx="52" cy="23" r="4"/><circle cx="96" cy="9" r="4"/><circle cx="142" cy="21" r="4"/><circle cx="192" cy="11" r="4"/><circle cx="246" cy="19" r="4"/><circle cx="304" cy="13" r="4"/><circle cx="368" cy="17" r="4"/><circle cx="440" cy="14" r="4"/><circle cx="520" cy="15" r="4"/><circle class="end" cx="620" cy="15" r="7"/>
-    </svg>
 
-    <div class="proof" id="proof"></div>
+    <div class="proof" id="proof"><a class="stat" data-i="0" href="/work/2k-hustle#part-7"><b>About 2,500</b><span>app reviews read across five platforms</span></a><a class="stat" data-i="1" href="/work/2k-hustle#part-7"><b>15</b><span>interviews with tradespeople, online professionals and buyers</span></a><a class="stat" data-i="2" href="/work/rever#part-7"><b>12</b><span>usability sessions, then a live room of 30 to 50 pastors</span></a><a class="stat" data-i="3" href="/work/trike#part-13"><b>3 days</b><span>from first meeting to a layout the team designed from</span></a><a class="stat" data-i="4" href="/work/composite-shell#part-11"><b>60.65%</b><span>cheaper than steel in a cost comparison</span></a></div>
     <p class="tap">Tap a number to see where it comes from.</p>
   </header>
 
   <section id="fit" aria-labelledby="fit-h">
     <h2 id="fit-h">Which of these sounds like your week?</h2>
     <p class="intro">Pick the stage you are at. I will show the question I would start with, how I would go about it, and which project to read first.</p>
-    <div class="tabs" id="fit-tabs" role="group" aria-label="Company stage"></div>
-    <div class="fitcard" id="fit-card" aria-live="polite"></div>
+    <div class="tabs" id="fit-tabs" role="group" aria-label="Company stage"><button type="button" class="tab" data-fit="seed" aria-pressed="false">Pre-seed and seed</button><button type="button" class="tab" data-fit="series-a" aria-pressed="true">Series A</button><button type="button" class="tab" data-fit="series-b" aria-pressed="false">Series B</button><button type="button" class="tab" data-fit="series-c" aria-pressed="false">Series C and later</button><button type="button" class="tab" data-fit="hardware" aria-pressed="false">Hardware and physical products</button><button type="button" class="tab" data-fit="unsure" aria-pressed="false">Not sure yet</button></div>
+    <div class="fitcard" id="fit-card" aria-live="polite"><div><p class="fk">The question in your head</p><p class="fitq">People sign up, then stall. The numbers show where, but not why.</p></div><div><p class="fk">How I would go about it</p><ul class="checks"><li>Watch real first-use sessions instead of guessing from the funnel.</li><li>Find the exact point people stop, and what they said at that moment.</li><li>Give the sprint a short, ordered list of what to fix first.</li></ul><div class="fit-honest"><b>What I will not claim.</b> In that study twelve people finished and a live session crashed the server. I write down what that can and cannot tell you.</div></div><div class="fit-actions"><button type="button" class="btn-lg" data-talk="series-a">Talk about this</button><a class="btn-lg ghost" href="/work/rever#part-11" data-open="rever" data-part="11">Read first: Rever: findings →</a></div></div>
+    <div class="fit-static"><article class="fitcard"><h3 style="grid-column:1/-1">Pre-seed and seed</h3><div><p class="fk">The question in your head</p><p class="fitq">We are sure people want this. How do we find out before we spend the runway building it?</p></div><div><p class="fk">How I would go about it</p><ul class="checks"><li>Read what people already say about the alternatives, in reviews and forums, before anyone is interviewed.</li><li>Talk to the right ten to fifteen people, not the easy ones, and say who was left out.</li><li>Hand back which beliefs held, which did not, and which are still open.</li></ul><div class="fit-honest"><b>What I will not claim.</b> The founder paused that build for funding reasons, not because of the research. I show what the research changed and where it stops.</div></div><div class="fit-actions"><a class="btn-lg" href="#contact">Talk about this</a><a class="btn-lg ghost" href="/work/2k-hustle#part-11" data-open="2k-hustle" data-part="11">Read first: 2K Hustle: findings →</a></div></article><article class="fitcard"><h3 style="grid-column:1/-1">Series A</h3><div><p class="fk">The question in your head</p><p class="fitq">People sign up, then stall. The numbers show where, but not why.</p></div><div><p class="fk">How I would go about it</p><ul class="checks"><li>Watch real first-use sessions instead of guessing from the funnel.</li><li>Find the exact point people stop, and what they said at that moment.</li><li>Give the sprint a short, ordered list of what to fix first.</li></ul><div class="fit-honest"><b>What I will not claim.</b> In that study twelve people finished and a live session crashed the server. I write down what that can and cannot tell you.</div></div><div class="fit-actions"><a class="btn-lg" href="#contact">Talk about this</a><a class="btn-lg ghost" href="/work/rever#part-11" data-open="rever" data-part="11">Read first: Rever: findings →</a></div></article><article class="fitcard"><h3 style="grid-column:1/-1">Series B</h3><div><p class="fk">The question in your head</p><p class="fitq">We are shipping faster than we are learning. Every roadmap meeting is one opinion against another.</p></div><div><p class="fk">How I would go about it</p><ul class="checks"><li>Put one shared evidence base on the table: themes, personas, a journey.</li><li>Mark each idea against what users actually said, so debate moves to evidence.</li><li>Run a short alignment session so the team leaves with one flow, not three.</li></ul><div class="fit-honest"><b>What I will not claim.</b> That engagement was four days, with no users interviewed. The page says so.</div></div><div class="fit-actions"><a class="btn-lg" href="#contact">Talk about this</a><a class="btn-lg ghost" href="/work/ai-product#part-12" data-open="ai-product" data-part="12">Read first: Early-stage AI product: before findings →</a></div></article><article class="fitcard"><h3 style="grid-column:1/-1">Series C and later</h3><div><p class="fk">The question in your head</p><p class="fitq">We have dashboards, tickets and surveys. We still cannot say why the number moved.</p></div><div><p class="fk">How I would go about it</p><ul class="checks"><li>Pair each number with its reason: reviews and tickets for scale, interviews for the why.</li><li>Say how sure each finding is, and what would change my mind.</li><li>Leave a method your own team can repeat after I have gone.</li></ul><div class="fit-honest"><b>What I will not claim.</b> My projects are small-team scale. The method is the part that grows. I do not claim to have run research at your volume.</div></div><div class="fit-actions"><a class="btn-lg" href="#contact">Talk about this</a><a class="btn-lg ghost" href="/work/2k-hustle#part-7" data-open="2k-hustle" data-part="7">Read first: 2K Hustle: research methods →</a></div></article><article class="fitcard"><h3 style="grid-column:1/-1">Hardware and physical products</h3><div><p class="fk">The question in your head</p><p class="fitq">Engineers have built it. Has anyone measured the person who has to sit in it, see out of it and breathe inside it?</p></div><div><p class="fk">How I would go about it</p><ul class="checks"><li>Follow the use through the person, not only the spec: sight lines, posture, air, reach.</li><li>Measure before choosing, starting from Nigerian anthropometric data.</li><li>Mark what was tested by hand and what was only reasoned.</li></ul><div class="fit-honest"><b>What I will not claim.</b> My university had no loading or speed instruments, so testing was ride and observe. The page lists what I would measure next.</div></div><div class="fit-actions"><a class="btn-lg" href="#contact">Talk about this</a><a class="btn-lg ghost" href="/work/composite-shell#part-11" data-open="composite-shell" data-part="11">Read first: Composite keke shell: findings →</a></div></article><article class="fitcard"><h3 style="grid-column:1/-1">Not sure yet</h3><div><p class="fk">The question in your head</p><p class="fitq">Something is not working. I do not know what to ask, who to ask, or whether research is even the answer.</p></div><div><p class="fk">How I would go about it</p><ul class="checks"><li>Tell me the problem in your own words, in a few lines.</li><li>I will say plainly whether research is the right tool, and which question to ask first.</li><li>You decide whether to hire me for it, do it yourself, or leave it.</li></ul><div class="fit-honest"><b>What I will not claim.</b> A first conversation is only a conversation. I will not sell you a study you do not need.</div></div><div class="fit-actions"><a class="btn-lg" href="#contact">Talk about this</a><a class="btn-lg ghost" href="#how">See how I work →</a></div></article></div>
   </section>
 
   <section id="work" aria-labelledby="work-h">
     <h2 id="work-h">Selected work</h2>
     <p class="intro">Six projects. Pick one, then take the 2-minute path or open all 13 parts.</p>
-    <div class="cases" id="cases"></div>
+    <div class="cases" id="cases"><a class="case-btn" href="/work/2k-hustle" data-id="2k-hustle" aria-current="true"><small>Marketplace idea</small><strong>2K Hustle</strong><em>About 2,500 reviews, 15 interviews</em></a><a class="case-btn" href="/work/rever" data-id="rever"><small>Usability study</small><strong>Rever</strong><em>12 sessions and a live room</em></a><a class="case-btn" href="/work/ai-product" data-id="ai-product"><small>Client work under NDA</small><strong>Early-stage AI product</strong><em>5 platforms in 4 days</em></a><a class="case-btn" href="/work/trike" data-id="trike"><small>Design research</small><strong>The trike</strong><em>3 days to a layout</em></a><a class="case-btn" href="/work/composite-shell" data-id="composite-shell"><small>Human factors and engineering</small><strong>Composite keke shell</strong><em>60.65% cheaper than steel</em></a><a class="case-btn" href="/work/where-i-started" data-id="where-i-started"><small>Where I started</small><strong>Researching my own heart</strong><em>My first research cycle</em></a></div>
     <div class="stage" id="stage" aria-live="polite"></div>
   </section>
 
@@ -358,14 +638,14 @@ footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
 
     <h2 style="margin-top:44px">What teams ask for, and where to see it</h2>
     <p class="intro">Tap a link to jump to that part of the project.</p>
-    <div class="skills" id="skills"></div>
+    <div class="skills" id="skills"><div class="skill"><span>Runs a study from start to finish</span><div class="links"><a class="link" href="/work/2k-hustle#part-3" data-id="2k-hustle" data-part="3">2K Hustle · Timeline</a></div></div><div class="skill"><span>Picks the method and says why</span><div class="links"><a class="link" href="/work/2k-hustle#part-7" data-id="2k-hustle" data-part="7">2K Hustle · Research</a><a class="link" href="/work/rever#part-7" data-id="rever" data-part="7">Rever · Research</a></div></div><div class="skill"><span>Moves a team to a decision</span><div class="links"><a class="link" href="/work/ai-product#part-13" data-id="ai-product" data-part="13">AI product · Impact</a><a class="link" href="/work/trike#part-13" data-id="trike" data-part="13">The trike · Impact</a></div></div><div class="skill"><span>Turns findings into next steps</span><div class="links"><a class="link" href="/work/rever#part-9" data-id="rever" data-part="9">Rever · Report</a><a class="link" href="/work/trike#part-9" data-id="trike" data-part="9">The trike · Report</a></div></div><div class="skill"><span>Says where the evidence stops</span><div class="links"><a class="link" href="/work/rever#part-13" data-id="rever" data-part="13">Rever · Impact</a><a class="link" href="/work/composite-shell#part-11" data-id="composite-shell" data-part="11">Composite shell · Findings</a></div></div><div class="skill"><span>Uses AI with checks</span><div class="links"><a class="link" href="/work/ai-product#part-8" data-id="ai-product" data-part="8">AI product · Analysis</a><a class="link" href="/work/2k-hustle#part-8" data-id="2k-hustle" data-part="8">2K Hustle · Analysis</a></div></div><div class="skill"><span>Works fast under constraint</span><div class="links"><a class="link" href="/work/trike#part-3" data-id="trike" data-part="3">The trike · Timeline</a><a class="link" href="/work/ai-product#part-3" data-id="ai-product" data-part="3">AI product · Timeline</a></div></div><div class="skill"><span>Human factors thinking</span><div class="links"><a class="link" href="/work/composite-shell#part-10" data-id="composite-shell" data-part="10">Composite shell · User story</a><a class="link" href="/work/trike#part-10" data-id="trike" data-part="10">The trike · User story</a></div></div></div>
   </section>
 
   <section id="contact" aria-labelledby="contact-h">
     <h2 id="contact-h">Get in touch</h2>
     <p>If you are deciding something and you are not sure what your users would say, I would like to hear about it. I am open to full-time roles, contract research in any sector and research assistant roles in human factors.</p>
     <div class="email">
-      <code id="addr">bravoarielsharon@gmail.com</code>
+      <code id="addr"><a href="mailto:bravoarielsharon@gmail.com">bravoarielsharon@gmail.com</a></code>
       <button class="copy" id="copy" type="button">Copy address</button>
       <span class="status" id="status" role="status"></span>
     </div>
@@ -373,9 +653,10 @@ footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
     <p class="cnote">Not sure what you need? That is the right time to talk. I work from Nigeria (WAT, UTC+1) and I am used to remote and asynchronous work across time zones. Everything starts by email or message, no phone call needed.</p>
     <p style="margin-top:14px"><a href="https://www.linkedin.com/in/ariel-sharon-bravo" target="_blank" rel="noopener">LinkedIn: ariel-sharon-bravo</a></p>
   </section>
+  </main>
 
   <footer>Bravo Ariel Sharon. Port Harcourt, Nigeria.</footer>
-  <noscript><p>The case studies need JavaScript to open. Email me and I will send a PDF.</p></noscript>
+  <noscript><p>The interactive case studies need JavaScript. Every case study is also a plain page, linked above. Email me and I will send a PDF.</p></noscript>
 </div>
 
 
@@ -394,18 +675,18 @@ footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
       </div>
     </fieldset>
     <div class="two">
-      <div><label class="l" for="c-name">Your name</label><input type="text" id="c-name" autocomplete="name"></div>
+      <div><label class="l" for="c-name">Your name</label><input type="text" id="c-name" name="name" autocomplete="name"></div>
       <div><label class="l" for="c-stage">Where is the team?</label>
-        <select id="c-stage"><option value="">Choose one</option><option>Pre-seed or seed</option><option>Series A</option><option>Series B</option><option>Series C or later</option><option>Hardware or physical product</option><option>Not a company yet, or something else</option></select></div>
+        <select id="c-stage" name="stage"><option value="">Choose one</option><option>Pre-seed or seed</option><option>Series A</option><option>Series B</option><option>Series C or later</option><option>Hardware or physical product</option><option>Not a company yet, or something else</option></select></div>
     </div>
     <div class="two">
-      <div><label class="l" for="c-email">Your email, so I can reply</label><input type="email" id="c-email" autocomplete="email"></div>
-      <div><label class="l" for="c-tz">Your time zone</label><select id="c-tz"></select></div>
+      <div><label class="l" for="c-email">Your email, so I can reply</label><input type="email" id="c-email" name="email" autocomplete="email" inputmode="email"></div>
+      <div><label class="l" for="c-tz">Your time zone</label><select id="c-tz" name="timezone"></select></div>
     </div>
     <div><label class="l" for="c-msg">What is going on? A few lines is plenty.</label>
-      <textarea id="c-msg" placeholder="Example: Sign-ups are fine, but most people drop off in the first week. We have not spoken to users in months and we are not sure what to ask first."></textarea></div>
+      <textarea id="c-msg" name="message" placeholder="Example: Sign-ups are fine, but most people drop off in the first week. We have not spoken to users in months and we are not sure what to ask first."></textarea></div>
     <div class="cacts">
-      <button type="button" class="btn-lg" id="c-mail">Open in my email app</button>
+      <button type="button" class="btn-lg" id="c-mail">Send message</button>
       <button type="button" class="btn-lg ghost" id="c-gmail">Open in Gmail</button>
       <button type="button" class="btn-lg ghost" id="c-copy">Copy the message</button>
     </div>
@@ -416,12 +697,12 @@ footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
       <div id="c-cal" style="display:none;min-width:320px;height:650px;margin-top:14px"></div>
       <div class="cta" style="margin-top:14px"><a class="btn-lg ghost" id="c-book" target="_blank" rel="noopener" style="display:none">Open the booking page in a new tab</a><button type="button" class="btn-lg ghost" id="c-done-close">Close</button></div>
     </div>
-    <p class="cnote">Nothing is sent from this page. Each button prepares the message so you can read it and press send yourself. Prefer LinkedIn? <a href="https://www.linkedin.com/in/ariel-sharon-bravo" target="_blank" rel="noopener">Message me there.</a></p>
+    <p class="cnote">Your message goes straight to my inbox and I reply by email. Prefer LinkedIn? <a href="https://www.linkedin.com/in/ariel-sharon-bravo" target="_blank" rel="noopener">Message me there.</a></p>
   </form>
 </dialog>
 
 <script>
-(function () {
+window.__boot = function () {
   var PARTS = [
     ['Overview', 'What this was'],
     ['Brief', 'What I was asked to do'],
@@ -611,6 +892,27 @@ footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
   ];
 
   var state = { id: CASES[0].id, part: 1, mode: 'path' };
+  var PY = YS.slice(), PPROG = 0, PCASE = null, DIR = 'n';
+  function reduceMotion() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  /* Full motion only when the person, the connection and the device can take it. */
+  function fxFull() { return !reduceMotion() && !document.documentElement.classList.contains('fx-lite'); }
+  function countUp(el) {
+    if (!el || !fxFull() || !window.requestAnimationFrame || el.getAttribute('data-counted')) return;
+    var txt = el.textContent, m = txt.match(/(\d[\d,]*(?:\.\d+)?)/); if (!m) return;
+    var raw = m[1], target = parseFloat(raw.replace(/,/g, '')), dec = (raw.split('.')[1] || '').length, comma = raw.indexOf(',') > -1;
+    if (!(target > 0)) return;
+    el.setAttribute('data-counted', '1');
+    var pre = txt.slice(0, m.index), post = txt.slice(m.index + raw.length), t0 = null, dur = 900;
+    function fmt(v) { var s = dec ? v.toFixed(dec) : String(Math.round(v)); return comma ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : s; }
+    el.textContent = pre + fmt(0) + post;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), v = target * (1 - Math.pow(1 - p, 3));
+      if (p < 1) { el.textContent = pre + fmt(v) + post; requestAnimationFrame(step); } else el.textContent = txt;
+    }
+    requestAnimationFrame(step);
+  }
+  function countAll(list) { for (var i = 0; i < list.length; i++) countUp(list[i]); }
   var casesEl = document.getElementById('cases');
   var stageEl = document.getElementById('stage');
 
@@ -660,7 +962,19 @@ footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
       }).join('') + '</div>' + note(d.note);
     },
     impact: function (d) {
-      return '<div class="nums">' + d.nums.map(function (n) { return '<div class="num"><b>' + e(n[0]) + '</b><span>' + e(n[1]) + '</span></div>'; }).join('') + '</div><p class="lead">' + e(d.text) + '</p>' +
+      var bars = '';
+      var tiles = d.nums.map(function (n) {
+        var v = String(n[0]), l = String(n[1]), m, viz = '', k, j;
+        if (v === '60.65%') {
+          bars = '<div class="bars" role="img" aria-label="Cost index: steel 100, composite about 39"><div class="brow"><span>Steel</span><i style="--w:100%"></i><em>100</em></div><div class="brow"><span>Composite</span><i class="c" style="--w:39.35%"></i><em>about 39</em></div><small>Cost index, steel = 100. Worked out from the 60.65% figure above.</small></div>';
+        } else if ((m = v.match(/^(\d+) week$/))) {
+          k = 7 * (+m[1]); viz = '<div class="viz days" aria-hidden="true">'; for (j = 0; j < k; j++) viz += '<i style="--k:' + j + '"></i>'; viz += '</div>';
+        } else if (/^\d{1,2}$/.test(v) && +v >= 2 && +v <= 15) {
+          k = +v; viz = '<div class="viz' + (/^days?$/i.test(l) ? ' days' : '') + '" aria-hidden="true">'; for (j = 0; j < k; j++) viz += '<i style="--k:' + j + '"></i>'; viz += '</div>';
+        }
+        return '<div class="num"><b>' + e(n[0]) + '</b><span>' + e(n[1]) + '</span>' + viz + '</div>';
+      }).join('');
+      return '<div class="nums">' + tiles + '</div>' + bars + '<p class="lead">' + e(d.text) + '</p>' +
         '<div class="next"><b>' + e(d.nl) + '</b>' + e(d.nt) + '</div>';
     }
   };
@@ -671,18 +985,19 @@ footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
 
   function renderCases() {
     casesEl.innerHTML = CASES.map(function (c) {
-      return '<button type="button" class="case-btn" data-id="' + c.id + '" aria-pressed="' + (c.id === state.id) + '"><small>' + e(c.grp) + '</small><strong>' + e(c.tab) + '</strong><em>' + e(c.fig) + '</em></button>';
+      return '<a class="case-btn" href="/work/' + c.id + '" data-id="' + c.id + '"' + (c.id === state.id ? ' aria-current="true"' : '') + '><small>' + e(c.grp) + '</small><strong>' + e(c.tab) + '</strong><em>' + e(c.fig) + '</em></a>';
     }).join('');
   }
 
   function renderStage() {
     var c = byId(state.id), p = state.part, inPath = PATH.indexOf(p) > -1;
     var idx = CASES.indexOf(c);
+    if (PCASE !== state.id) { PY = YS.slice(); PPROG = 0; PCASE = state.id; }
     var groupsHtml = '<div class="groups" aria-hidden="true">' + GROUPS.map(function (g) { return '<span>' + g + '</span>'; }).join('') + '</div>';
-    var dots = '<div class="dots" role="group" aria-label="Parts of this case study">';
+    var dots = '<div class="dots" role="group" aria-label="Parts of this case study" style="--prog:' + PPROG + '">';
     for (var i = 1; i <= 13; i++) {
       var cls = 'dot' + (i === p ? ' cur' : '') + (state.mode === 'path' && PATH.indexOf(i) < 0 && i !== p ? ' off' : '');
-      dots += '<button type="button" class="' + cls + '" data-part="' + i + '" data-n="' + i + '" style="--y:' + YS[i - 1] + 'px" aria-label="Part ' + i + ', ' + PARTS[i - 1][0] + '"' + (i === p ? ' aria-current="step"' : '') + '></button>';
+      dots += '<button type="button" class="' + cls + '" data-part="' + i + '" data-n="' + i + '" style="--y:' + PY[i - 1] + 'px" aria-label="Part ' + i + ', ' + PARTS[i - 1][0] + '"' + (i === p ? ' aria-current="step"' : '') + '></button>';
     }
     dots += '</div>';
 
@@ -699,8 +1014,23 @@ footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
       '<h3 class="ctitle">' + e(c.title) + '</h3><p class="quick">' + e(c.quick) + '</p>' +
       '<div class="controls"><div class="mode" role="group" aria-label="How much to read"><button type="button" data-mode="path" aria-pressed="' + (state.mode === 'path') + '">2-minute path</button><button type="button" data-mode="all" aria-pressed="' + (state.mode === 'all') + '">All 13 parts</button></div><span class="hint">' + hint + '</span></div>' +
       groupsHtml + dots +
-      '<div class="panel" id="panel"><div class="pk">Part ' + p + ' of 13' + (inPath || state.mode === 'all' ? '' : '') + '</div><h4>' + PARTS[p - 1][0] + '</h4><p class="pp">' + PARTS[p - 1][1] + '</p>' + R[d.t](d, c) +
+      '<div class="panel ' + DIR + '" id="panel"><div class="pk">Part ' + p + ' of 13' + (inPath || state.mode === 'all' ? '' : '') + '</div><h4>' + PARTS[p - 1][0] + '</h4><p class="pp">' + PARTS[p - 1][1] + '</p>' + R[d.t](d, c) +
       '<div class="pn">' + prevBtn + nextBtn + '</div></div>';
+    settleDots(p);
+    countAll(stageEl.querySelectorAll('.num b'));
+  }
+  function settleDots(p) {
+    var ty = YS.map(function (y, i) { return (i + 1 <= p) ? 0 : y; });
+    var prog = (p - 1) / 12;
+    var wrap = stageEl.querySelector('.dots');
+    var apply = function () {
+      if (!wrap) return;
+      wrap.style.setProperty('--prog', prog);
+      var ds = wrap.querySelectorAll('.dot');
+      for (var i = 0; i < ds.length; i++) ds[i].style.setProperty('--y', ty[i] + 'px');
+    };
+    if (!fxFull() || !window.requestAnimationFrame) apply(); else requestAnimationFrame(function () { requestAnimationFrame(apply); });
+    PY = ty; PPROG = prog;
   }
 
   function render() { renderCases(); renderStage(); }
@@ -708,7 +1038,7 @@ footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
   function setHash(id) { try { history.replaceState(null, '', '#' + id); } catch (err) {} }
   function goto(id, part, scroll) {
     if (!byId(id)) return;
-    state.id = id; state.part = part || 1;
+    state.id = id; state.part = part || 1; DIR = 'n';
     if (state.mode === 'path' && PATH.indexOf(state.part) < 0 && part) { /* keep the requested part even when off the path */ }
     render(); setHash(id);
     if (scroll) {
@@ -719,21 +1049,23 @@ footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
 
   casesEl.addEventListener('click', function (ev) {
     var b = ev.target.closest('.case-btn'); if (!b) return;
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
+    ev.preventDefault();
     goto(b.getAttribute('data-id'), 1, true);
   });
   stageEl.addEventListener('click', function (ev) {
     var t = ev.target.closest('button'); if (!t) return;
-    if (t.hasAttribute('data-part')) { state.part = +t.getAttribute('data-part'); renderStage(); return; }
-    if (t.hasAttribute('data-go')) { var g = +t.getAttribute('data-go'); if (g) { state.part = g; renderStage(); keepPanel(); } return; }
+    if (t.hasAttribute('data-part')) { var np = +t.getAttribute('data-part'); DIR = np > state.part ? 'f' : 'b'; state.part = np; renderStage(); return; }
+    if (t.hasAttribute('data-go')) { var g = +t.getAttribute('data-go'); if (g) { DIR = g > state.part ? 'f' : 'b'; state.part = g; renderStage(); keepPanel(); } return; }
     if (t.hasAttribute('data-case')) { goto(t.getAttribute('data-case'), 1, true); return; }
-    if (t.hasAttribute('data-mode')) { state.mode = t.getAttribute('data-mode'); if (state.mode === 'path' && PATH.indexOf(state.part) < 0) state.part = nextOf(state.part) || 13; renderStage(); }
+    if (t.hasAttribute('data-mode')) { DIR = 'n'; state.mode = t.getAttribute('data-mode'); if (state.mode === 'path' && PATH.indexOf(state.part) < 0) state.part = nextOf(state.part) || 13; renderStage(); }
   });
   stageEl.addEventListener('keydown', function (ev) {
     if (!ev.target.classList || !ev.target.classList.contains('dot')) return;
     var k = ev.key, to = 0;
     if (k === 'ArrowRight') to = nextOf(state.part); else if (k === 'ArrowLeft') to = prevOf(state.part); else return;
     ev.preventDefault();
-    if (to) { state.part = to; renderStage(); var el = stageEl.querySelector('.dot.cur'); if (el) el.focus(); }
+    if (to) { DIR = to > state.part ? 'f' : 'b'; state.part = to; renderStage(); var el = stageEl.querySelector('.dot.cur'); if (el) el.focus(); }
   });
   function keepPanel() {
     var pn = document.getElementById('panel'); if (!pn) return;
@@ -742,17 +1074,21 @@ footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
   }
 
   var proof = document.getElementById('proof');
-  proof.innerHTML = STATS.map(function (s, i) { return '<button type="button" class="stat" data-i="' + i + '"><b>' + e(s[0]) + '</b><span>' + e(s[1]) + '</span></button>'; }).join('');
+  proof.innerHTML = STATS.map(function (s, i) { return '<a class="stat" data-i="' + i + '" href="/work/' + s[2] + '#part-' + s[3] + '"><b>' + e(s[0]) + '</b><span>' + e(s[1]) + '</span></a>'; }).join('');
   proof.addEventListener('click', function (ev) {
     var b = ev.target.closest('.stat'); if (!b) return;
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
+    ev.preventDefault();
     var s = STATS[+b.getAttribute('data-i')];
     goto(s[2], s[3], true);
   });
   document.getElementById('skills').innerHTML = SKILLS.map(function (s) {
-    return '<div class="skill"><span>' + e(s[0]) + '</span><div class="links">' + s[1].map(function (l) { return '<button type="button" class="link" data-id="' + l[1] + '" data-part="' + l[2] + '">' + e(l[0]) + ' &middot; ' + PARTS[l[2] - 1][0] + '</button>'; }).join('') + '</div></div>';
+    return '<div class="skill"><span>' + e(s[0]) + '</span><div class="links">' + s[1].map(function (l) { return '<a class="link" href="/work/' + l[1] + '#part-' + l[2] + '" data-id="' + l[1] + '" data-part="' + l[2] + '">' + e(l[0]) + ' &middot; ' + PARTS[l[2] - 1][0] + '</a>'; }).join('') + '</div></div>';
   }).join('');
   document.getElementById('skills').addEventListener('click', function (ev) {
     var b = ev.target.closest('.link'); if (!b) return;
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
+    ev.preventDefault();
     goto(b.getAttribute('data-id'), +b.getAttribute('data-part'), true);
   });
 
@@ -765,7 +1101,7 @@ footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
   function renderFit() {
     tabsEl.innerHTML = FIT.map(function (f) { return '<button type="button" class="tab" data-fit="' + f.id + '" aria-pressed="' + (f.id === fitState) + '">' + e(f.tab) + '</button>'; }).join('');
     var f = fitById(fitState);
-    var proof = f.case ? '<button type="button" class="btn-lg ghost" data-open="' + f.case + '" data-part="' + f.part + '">Read first: ' + e(f.proofLabel) + ' &rarr;</button>' : '<a class="btn-lg ghost" href="#how">See how I work &rarr;</a>';
+    var proof = f.case ? '<a class="btn-lg ghost" href="/work/' + f.case + '#part-' + f.part + '" data-open="' + f.case + '" data-part="' + f.part + '">Read first: ' + e(f.proofLabel) + ' &rarr;</a>' : '<a class="btn-lg ghost" href="#how">See how I work &rarr;</a>';
     fitCard.innerHTML =
       '<div><p class="fk">The question in your head</p><p class="fitq">' + e(f.q) + '</p></div>' +
       '<div><p class="fk">How I would go about it</p><ul class="checks">' + f.do.map(function (d) { return '<li>' + e(d) + '</li>'; }).join('') + '</ul>' +
@@ -781,6 +1117,8 @@ footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
   tabsEl.addEventListener('click', function (ev) { var b = ev.target.closest('.tab'); if (!b) return; selectFit(b.getAttribute('data-fit'), false); });
   fitCard.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-open]'); if (!b) return;
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
+    ev.preventDefault();
     goto(b.getAttribute('data-open'), +b.getAttribute('data-part'), true);
   });
 
@@ -831,7 +1169,7 @@ footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
     if (box.getAttribute('data-ready')) return;
     box.setAttribute('data-ready', '1');
     var go = function () {
-      try { window.Calendly.initInlineWidget({ url: CALENDLY_URL + '?hide_event_type_details=1&hide_gdpr_banner=1&background_color=101115&text_color=f6eee2&primary_color=f7a826', parentElement: box }); }
+      try { window.Calendly.initInlineWidget({ url: CALENDLY_URL + '?hide_event_type_details=1&hide_gdpr_banner=1&background_color=' + (document.documentElement.getAttribute('data-theme') === 'light' ? 'f6eee2&text_color=101115&primary_color=9e491b' : '101115&text_color=f6eee2&primary_color=f7a826'), parentElement: box }); }
       catch (err) { box.style.display = 'none'; }
     };
     if (window.Calendly) { go(); return; }
@@ -910,8 +1248,15 @@ footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
     window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body).replace(/%0A/g, '%0D%0A');
     cstat.textContent = 'Your email app should open with the message ready. If nothing happens, use Open in Gmail or Copy the message.';
   });
+  var TOUCH = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  if (TOUCH) document.getElementById('c-gmail').textContent = 'Open in my email app';
   document.getElementById('c-gmail').addEventListener('click', function () {
     if (!check()) return; var m = compose();
+    if (TOUCH) {
+      window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body).replace(/%0A/g, '%0D%0A');
+      cstat.textContent = 'Your email app should open with the message ready. If nothing happens, use Copy the message.';
+      return;
+    }
     window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(EMAIL) + '&su=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body), '_blank', 'noopener');
     cstat.textContent = 'Gmail should open in a new tab with the message ready.';
   });
@@ -931,12 +1276,111 @@ footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
   function applyHash(first) {
     var h = location.hash.slice(1);
     if (h.indexOf('for-') === 0 && fitById(h.slice(4))) { fitState = h.slice(4); renderFit(); var el = document.getElementById('fit'); if (el) setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, first ? 250 : 0); return; }
-    if (h !== state.id && byId(h)) { if (first) state.id = h; else goto(h, 1, false); }
+    if (byId(h)) { if (first) { state.id = h; setTimeout(function () { var st = document.getElementById('stage'); if (st) st.scrollIntoView({ block: 'start' }); }, 400); } else if (h !== state.id) goto(h, 1, false); }
   }
   window.addEventListener('hashchange', function () { applyHash(false); });
   applyHash(true);
   renderFit();
   render();
+
+  /* ---------- Theme switch (circle wipe where the browser supports it) ---------- */
+  (function () {
+    var tb = document.getElementById('theme'); if (!tb) return;
+    var root = document.documentElement, tl = tb.querySelector('.tl'), tc = document.getElementById('tc');
+    function sync() {
+      var dark = root.getAttribute('data-theme') !== 'light';
+      tb.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      tb.setAttribute('aria-pressed', dark ? 'false' : 'true');
+      if (tl) tl.textContent = dark ? 'Light theme' : 'Dark theme';
+      if (tc) tc.setAttribute('content', dark ? '#101115' : '#F6EEE2');
+    }
+    function apply(next) { root.setAttribute('data-theme', next); sync(); try { localStorage.setItem('theme', next); } catch (e) {} }
+    tb.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      tb.classList.toggle('flip');
+      if (fxFull() && document.startViewTransition) {
+        var r = tb.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        var end = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+        var vt = document.startViewTransition(function () { apply(next); });
+        vt.ready.then(function () {
+          root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] },
+            { duration: 520, easing: 'cubic-bezier(.2,.7,.2,1)', pseudoElement: '::view-transition-new(root)' });
+        }).catch(function () {});
+      } else apply(next);
+    });
+    sync();
+  })();
+
+  /* ---------- Phone menu ---------- */
+  (function () {
+    var bar = document.querySelector('.bar'), mb = document.getElementById('menubtn'), menu = document.getElementById('menu');
+    if (!bar || !mb || !menu) return;
+    var mq = window.matchMedia ? window.matchMedia('(max-width: 720px)') : null;
+    function setOpen(o, back) {
+      bar.classList.toggle('open', o);
+      mb.setAttribute('aria-expanded', o ? 'true' : 'false');
+      mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+      if (!o && back) mb.focus();
+    }
+    mb.addEventListener('click', function () {
+      var o = !bar.classList.contains('open'); setOpen(o);
+      if (o) { var f = menu.querySelector('a'); if (f) setTimeout(function () { f.focus(); }, 40); }
+    });
+    menu.addEventListener('click', function (ev) { if (ev.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && bar.classList.contains('open')) setOpen(false, true); });
+    document.addEventListener('click', function (ev) {
+      if (!bar.classList.contains('open')) return;
+      if (!ev.target.closest('.bar') || ev.target.closest('.talk')) setOpen(false);
+    });
+    if (mq) { var onq = function () { if (!mq.matches) setOpen(false); }; if (mq.addEventListener) mq.addEventListener('change', onq); else if (mq.addListener) mq.addListener(onq); }
+  })();
+
+  /* ---------- Scroll progress, sticky-bar edge ---------- */
+  (function () {
+    var bar = document.querySelector('.bar'), pg = document.getElementById('progress'), tick = false;
+    function upd() {
+      tick = false;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0, h = document.documentElement.scrollHeight - window.innerHeight;
+      if (pg) pg.style.setProperty('--p', h > 0 ? Math.min(1, Math.max(0, y / h)).toFixed(4) : 0);
+      if (bar) bar.classList.toggle('scrolled', y > 8);
+    }
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    window.addEventListener('resize', upd); upd();
+  })();
+
+  /* ---------- Motion: reveal on scroll, nav highlight ---------- */
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    var navLinks = document.querySelectorAll('.bar nav a[href^="#"]');
+    var secIds = ['fit', 'work', 'how', 'contact'];
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        for (var i = 0; i < navLinks.length; i++) {
+          if (navLinks[i].getAttribute('href') === '#' + en.target.id) navLinks[i].setAttribute('aria-current', 'true'); else navLinks[i].removeAttribute('aria-current');
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    secIds.forEach(function (id) { var el = document.getElementById(id); if (el) so.observe(el); });
+    if (!fxFull()) return;
+    var sel = '.proof .stat, #fit h2, #fit .intro, #fit .tabs, #fit-card, #work h2, #work .intro, #cases .case-btn, #how h2, .how > div, .skill, #contact h2, #contact > p, #contact .email, #contact .cta';
+    var els = document.querySelectorAll(sel);
+    document.documentElement.classList.add('rv-on');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target; io.unobserve(el); el.classList.add('in'); if (el.classList.contains('stat')) countUp(el.querySelector('b'));
+        var clean = function () { el.classList.remove('rv', 'in'); el.style.removeProperty('--d'); };
+        el.addEventListener('transitionend', function h(ev) { if (ev.propertyName === 'opacity') { el.removeEventListener('transitionend', h); clean(); } });
+        setTimeout(clean, 1800);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], sibs = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.94) continue;
+      el.classList.add('rv'); el.style.setProperty('--d', Math.min(sibs, 5) * 70 + 'ms'); io.observe(el);
+    }
+  })();
 
   var btn = document.getElementById('copy'), status = document.getElementById('status'), addr = document.getElementById('addr');
   function selectText() { try { var r = document.createRange(); r.selectNodeContents(addr); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (err) {} }
@@ -945,7 +1389,13 @@ footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
     var fail = function () { selectText(); status.textContent = 'Press copy on the selected address.'; };
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr.textContent).then(done, fail); else fail(); } catch (err) { fail(); }
   });
-})();
+};
+(function () { var done = false; function run() { if (done) return; done = true; var t0 = performance.now(); try { window.__boot(); } finally { window.__bootMs = performance.now() - t0; if (window.__bootMs > 400) document.documentElement.className += ' fx-lite'; document.documentElement.className += ' hero-go'; } }
+  if (window.requestAnimationFrame) requestAnimationFrame(function () { setTimeout(run, 0); }); setTimeout(run, 400); })();
 </script>
 
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </body></html>

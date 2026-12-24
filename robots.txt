@@ -1,0 +1,43 @@
+# Everyone is welcome, including AI search and answer engines.
+# To keep your pages out of AI model training only, change "Allow: /" to "Disallow: /" for the
+# training group at the bottom. Search and answer bots stay allowed so you can still be found.
+
+User-agent: *
+Allow: /
+
+# AI search and answer engines (these fetch pages to answer a question or show a link)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# AI model training crawlers (your decision: allowed by default)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://uxangelariel.vercel.app/sitemap.xml
