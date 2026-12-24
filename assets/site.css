@@ -518,6 +518,55 @@ html.fx-lite .rv-on .rv:not(.in) { opacity: 1; transform: none; }
 /* very narrow phones: keep the name and both buttons on one line */
 @media (max-width: 349px) { .bar .brand { font-size: .82rem; letter-spacing: -.01em; } .bar { gap: 6px; } }
 
+/* "What teams ask for" links: the v5 rule a.link { display: inline-block } out-ranked the phone rule,
+   so the 44px box kept its text at the top. Centre the text in the box at every width. */
+a.link { display: inline-flex; align-items: center; justify-content: center; text-align: center; line-height: 1.25; }
+
+/* success screen: the long booking-page button wraps to two lines on a phone; centre it and balance the break */
+#c-book { text-align: center; text-wrap: balance; }
+
+/* ---- hero picture v7: the picture says what it is, and answers when touched ----
+   bigger marks are speech bubbles (people I talked to), small dots are numbers, and they gather into one arrow
+   that points at the buttons (down on phones, down-left on wide screens, where the buttons sit to the left). */
+.wm { position: relative; --dir: 0deg; }
+@media (min-width: 860px) { .wm { --dir: 42deg; } }
+.wm .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.wm .field { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: pan-y; outline: none; border-radius: 14px; }
+.wm .field:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .wm .field { cursor: grab; } .wm.stirring .field { cursor: grabbing; } }
+
+.wm .o.iv b { --w: calc(var(--s) * 1.55); --h: calc(var(--s) * 1.15); color: var(--fg); background: currentColor; width: var(--w); height: var(--h);
+  left: calc(var(--w) / -2); top: calc(var(--h) / -2); border-radius: 5px 5px 5px 1.5px; }
+.wm .o.iv b::after { content: ""; position: absolute; left: 2px; top: 100%; width: 0; height: 0; border-top: 5px solid currentColor; border-right: 5px solid transparent; }
+
+.wm .core { display: grid; place-items: center; }
+.wm .core svg { width: 46%; height: 46%; fill: none; stroke: #101115; stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; transform: rotate(var(--dir)); }
+
+/* words: only while someone plays with the picture */
+.wm .key { position: absolute; inset: 0; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-end; gap: 6px 8px; padding: 0 6px calc(1.5 * var(--u)); pointer-events: none; }
+.wm .key > span { display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; line-height: 1.2; padding: 5px 11px; border-radius: 99px; color: var(--fg);
+  background: color-mix(in srgb, var(--bg) 90%, transparent); border: 1px solid var(--line); opacity: 0; transform: translateY(4px); transition: opacity .25s ease, transform .25s ease; }
+.wm .key .kn { position: absolute; left: 50%; top: calc(50% + 13.5 * var(--u)); bottom: auto; transform: translate(-50%, 4px); white-space: nowrap; }
+.wm .key .kb { width: 11px; height: 8px; border-radius: 3px 3px 3px 1px; background: var(--fg); position: relative; flex: none; }
+.wm .key .kb::after { content: ""; position: absolute; left: 1px; top: 100%; border-top: 3px solid var(--fg); border-right: 3px solid transparent; }
+.wm .key .kd { width: 7px; height: 7px; border-radius: 50%; background: var(--data); flex: none; }
+.wm[data-say="both"] .kp, .wm[data-say="all"] .kp { opacity: 1; transform: none; }
+.wm[data-say="next"] .kn, .wm[data-say="all"] .kn { opacity: 1; transform: translate(-50%, 0); }
+
+/* taken over by script: the marks follow the finger; the arrow steps back while you stir, then pops when it settles */
+.wm .field.live .o, .wm .field.live .o b, .wm .field.live .core, .wm .field.live .ring, .wm .field.live .core path { animation: none; }
+.wm .field.live .o b { transform: none; }
+.wm.stirring .field.live .core { transform: scale(.5); opacity: .28; transition: transform .25s ease, opacity .25s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.fx-lite) .wm .core path { stroke-dasharray: 26; animation: draw .7s ease 3.3s both; }
+  html:not(.fx-lite) .wm .core svg { animation: nudge 6.5s ease-in-out 6s infinite; }
+  html:not(.fx-lite) .wm.pop .field.live .core { animation: corepop .7s cubic-bezier(.2, .9, .25, 1.15) both; }
+  html:not(.fx-lite) .wm.pop .field.live .ring { animation: ringout 1s ease-out both; }
+}
+@keyframes draw { from { stroke-dashoffset: 26; } to { stroke-dashoffset: 0; } }
+@keyframes nudge { 0%, 72%, 100% { transform: rotate(var(--dir)) translateY(0); } 82% { transform: rotate(var(--dir)) translateY(4px); } 92% { transform: rotate(var(--dir)) translateY(0); } }
+@keyframes corepop { 0% { transform: scale(.5); opacity: .28; } 55% { transform: scale(1.14); opacity: 1; } 100% { transform: none; opacity: 1; } }
+
 /* no JavaScript: show what the script would have built, as plain stacked content */
 .fit-static { display: none; }
 html:not(.js) .fit-static { display: block; }
